@@ -12,9 +12,9 @@ export const useStyleButton = () => {
                 // default
                 container: {
                     alignItems: 'center',
-                    paddingHorizontal: 18,
+                    paddingVertical: 16,
                     justifyContent: 'center',
-                    height: Configs.FontSize.size45,
+                    // height: Configs.FontSize.size45,
                     borderRadius: 8,
                     flexDirection: 'row'
                 },
@@ -40,6 +40,9 @@ export const useStyleButton = () => {
                 
                 grayButton: {
                     backgroundColor: COLORS.BLUE_200
+                },
+                blueButton: {
+                    backgroundColor: COLORS.BLUE_500
                 },
                 darkBlueBtn: {
                     backgroundColor: COLORS.BLUE_200

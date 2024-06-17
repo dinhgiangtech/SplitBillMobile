@@ -45,10 +45,10 @@ export const myTextFieldStyle = () => {
                     padding: 5
                 },
                 errorMessage: {
-                    fontSize: Configs.FontSize.size12,
-                    fontFamily: Configs.FontFamily.medium,
+                    fontSize: Configs.FontSize.size10,
+                    fontFamily: Configs.FontFamily.semiBold,
                     color: COLORS.RED,
-                    marginLeft:10
+                    marginTop:2
                 },
                 flexRow: {
                     flexDirection: 'row',

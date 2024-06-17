@@ -7,7 +7,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {Animated, Text, TextInput, TextStyle, TouchableOpacity, View} from 'react-native';
+import {
+  Animated,
+  Text,
+  TextInput,
+  TextStyle,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import {isIOS} from '@/commons/Configs';
 import {COLORS} from '@/theme';
@@ -63,6 +70,14 @@ export const MyTextInput = forwardRef<TextFieldActions, TextFieldProps>(
     const styles = myTextFieldStyle();
 
     const orgTextInput = useRef<TextInput>(null);
+    useImperativeHandle(ref, () => ({
+      setValue,
+      fillValue,
+      getValue,
+      focus,
+      blur,
+      setErrorMsg
+  }));
 
     const defInputProps = {
       keyboardType:
@@ -154,8 +169,53 @@ export const MyTextInput = forwardRef<TextFieldActions, TextFieldProps>(
       eventTextChange('');
     }, [eventTextChange]);
     const onPressPwd = useCallback(() => {
-        setIsShowPwd(last => !last);
+      setIsShowPwd(last => !last);
     }, []);
+    const errorMessage = useMemo(() => {
+      const paddingText = {paddingBottom: 0};
+      if (!Validate.isStringEmpty(errMsg)) {
+        return (
+          <View style={paddingText}>
+            <Text style={styles.errorMessage}>{errMsg}</Text>
+          </View>
+        );
+      }
+      return null;
+    }, [errMsg, styles.errorMessage]);
+    const startShake = useCallback(() => {
+      Animated.sequence([
+        Animated.timing(animation, {
+          toValue: 10,
+          duration: 50,
+          useNativeDriver: true,
+        }),
+        Animated.timing(animation, {
+          toValue: -10,
+          duration: 50,
+          useNativeDriver: true,
+        }),
+        Animated.timing(animation, {
+          toValue: 10,
+          duration: 50,
+          useNativeDriver: true,
+        }),
+        Animated.timing(animation, {
+          toValue: 0,
+          duration: 50,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }, [animation]);
+    const setErrorMsg = useCallback(
+      (msg: string) => {
+        if (Validate.isStringEmpty(msg)) {
+          return;
+        }
+        setErrMsg(msg);
+        startShake();
+      },
+      [startShake],
+    );
     return (
       <>
         <Animated.View style={containerInput} ref={ref}>
@@ -186,9 +246,17 @@ export const MyTextInput = forwardRef<TextFieldActions, TextFieldProps>(
               autoFocus={autoFocus}
               defaultValue={defaultValue}
             />
-            {isPassword && <TouchableOpacity style={[styles.icPwd,inputStylePwDIcon]} onPress={onPressPwd}>
-                            {!isShowPwd ? <ShowPwd width={18} height={18}/> : <HidePwd width={18} height={18}/>}
-                        </TouchableOpacity>} 
+            {isPassword && (
+              <TouchableOpacity
+                style={[styles.icPwd, inputStylePwDIcon]}
+                onPress={onPressPwd}>
+                {!isShowPwd ? (
+                  <ShowPwd width={18} height={18} />
+                ) : (
+                  <HidePwd width={18} height={18} />
+                )}
+              </TouchableOpacity>
+            )}
             {/* {!disabled && iconClearText}
                         {rightIcon && <IconTienngay name={rightIcon} style={rightIconStyle} />}
                         {isPassword && <Touchable style={[styles.icPwd,inputStylePwDIcon]} onPress={onPressPwd}>
@@ -196,6 +264,7 @@ export const MyTextInput = forwardRef<TextFieldActions, TextFieldProps>(
                         </Touchable>} */}
           </View>
         </Animated.View>
+        {errorMessage}
       </>
     );
   },

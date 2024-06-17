@@ -1,51 +1,88 @@
-import {Configs} from '@/commons/Configs';
+import { Configs } from '@/commons/Configs';
 import Languages from '@/commons/Languages';
-import {Button, HeaderBar, MyTextInput} from '@/components';
-import {COLORS} from '@/theme';
+import { Button, HeaderBar, MyTextInput } from '@/components';
+import { TextFieldActions } from '@/components/elements/textfield/types';
+import { COLORS } from '@/theme';
 import FormValidate from '@/utils/FormValidate';
-import {observer} from 'mobx-react';
-import React, {useCallback, useState} from 'react';
-import {Text, View, StyleSheet} from 'react-native';
-import {tags} from 'react-native-svg/lib/typescript/xml';
+import { observer } from 'mobx-react';
+import React, { useCallback, useRef, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 const Login = observer(({route}: any) => {
   const [phone, setPhone] = useState<any>('');
   const [pass, setPass] = useState<any>('');
   const [email, setEmail] = useState<any>('');
+  const refEmail = useRef<TextFieldActions>(null);
+  const refPass = useRef<TextFieldActions>(null);
+  const refPhone = useRef<TextFieldActions>(null);
+
   const onChangeText = useCallback((value: string, tag?: string) => {
-    console.log(tag)
+    console.log(tag);
     switch (tag) {
       case Languages.register.enterPhoneNumber:
         setPhone(value);
         break;
       case Languages.register.enterPassword:
+        console.log(value);
         setPass(value);
+        break;
+      case Languages.register.enterEmail:
+        setEmail(value);
         break;
       default:
         break;
     }
   }, []);
-  const renderTextInput = useCallback(
-    (
-      label: string,
-      placeHolder: string,
-      value: string,
-      onChangeText: (value: string, tag?: string) => void,
-      isPassword = false,
-    ) => {
-      return (
+
+  const onLoginPhone = useCallback(async () => {
+    const errMsgPhone = FormValidate.passConFirmPhone(phone);
+    const errMsgPwd = FormValidate.passValidate(pass);
+    const errMsgEmail = FormValidate.emailValidate(email);
+
+    refPhone.current?.setErrorMsg(errMsgPhone);
+    refEmail.current?.setErrorMsg(errMsgEmail);
+    refPass.current?.setErrorMsg(errMsgPwd);
+    if (`${errMsgPwd}${errMsgPhone}${errMsgEmail}`.length === 0) {
+    }
+  }, [phone, email, pass]);
+  
+  return (
+    <View>
+      <HeaderBar title={Languages.register.register} />
+      <View style={{marginTop: 30}}>
         <View style={styles.wrapInput}>
-          <Text style={styles.label}>{label}</Text>
+          <Text style={styles.label}>{Languages.register.email}</Text>
           <MyTextInput
-            placeHolder={placeHolder}
+            ref={refEmail}
+            placeHolder={Languages.register.enterEmail}
             containerInput={{
               width: '100%',
               borderBottomWidth: 1,
               borderBottomColor: COLORS.GRAY_200,
             }}
             onChangeText={(text, tags) => onChangeText(text, tags)}
-            isPassword={isPassword}
-            value={value}
+            value={email}
+            inputStyle={{
+              fontFamily: Configs.FontFamily.semiBold,
+              color: COLORS.GRAY_500,
+              paddingVertical: 12,
+            }}
+            keyboardType="EMAIL"
+          />
+        </View>
+        <View style={styles.wrapInput}>
+          <Text style={styles.label}>{Languages.register.phoneNumber}</Text>
+          <MyTextInput
+            ref={refPhone}
+            placeHolder={Languages.register.enterPhoneNumber}
+            containerInput={{
+              width: '100%',
+              borderBottomWidth: 1,
+              borderBottomColor: COLORS.GRAY_200,
+            }}
+            onChangeText={(text, tags) => onChangeText(text, tags)}
+            value={phone}
+            keyboardType="NUMBER"
             inputStyle={{
               fontFamily: Configs.FontFamily.semiBold,
               color: COLORS.GRAY_500,
@@ -53,41 +90,28 @@ const Login = observer(({route}: any) => {
             }}
           />
         </View>
-      );
-    },
-    [],
-  );
-  const onLoginPhone = useCallback(async () => {
-    const errMsgPhone = FormValidate.passConFirmPhone(phone);
-    const errMsgPwd = FormValidate.passValidate(pass);
-// console.log("errMsgPhone",errMsgPhone)
-    if (`${errMsgPwd}${errMsgPhone}`.length === 0) {
-    }
-  }, [phone,email]);
-  return (
-    <View>
-      <HeaderBar title={Languages.register.register} />
-      <View style={{marginTop: 30}}>
-        {renderTextInput(
-          Languages.register.email,
-          Languages.register.enterEmail,
-          email,
-          onChangeText,
-        )}
-        {renderTextInput(
-          Languages.register.phoneNumber,
-          Languages.register.enterPhoneNumber,
-          phone,
-          onChangeText,
-        )}
-        {renderTextInput(
-          Languages.register.password,
-          Languages.register.enterPassword,
-          pass,
-          onChangeText,
-          true,
-        )}
+        <View style={styles.wrapInput}>
+          <Text style={styles.label}>{Languages.register.password}</Text>
+          <MyTextInput
+            ref={refPass}
+            placeHolder={Languages.register.enterPassword}
+            containerInput={{
+              width: '100%',
+              borderBottomWidth: 1,
+              borderBottomColor: COLORS.GRAY_200,
+            }}
+            onChangeText={(text, tags) => onChangeText(text, tags)}
+            isPassword={true}
+            value={pass}
+            inputStyle={{
+              fontFamily: Configs.FontFamily.semiBold,
+              color: COLORS.GRAY_500,
+              paddingVertical: 12,
+            }}
+          />
+        </View>
         <Button
+          buttonStyle="BLUE"
           onPress={onLoginPhone}
           style={{marginHorizontal: 16, marginTop: 48}}
           label={Languages.register.continue}

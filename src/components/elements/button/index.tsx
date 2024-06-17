@@ -15,7 +15,7 @@ export const Button = ({
     fontSize = Configs.FontSize.size16,
     isLoading,
     onPress,
-    disabled,
+    disabled=false,
     textColor,
     isLowerCase,
     leftIcon,
@@ -34,6 +34,9 @@ export const Button = ({
         }
         let containerStyle = {};
         switch (buttonStyle) {
+            case BUTTON_STYLES.BLUE:
+                containerStyle = styles.blueButton
+                break
             default:
                 containerStyle = styles.grayButton;
                 break;
@@ -44,7 +47,7 @@ export const Button = ({
             containerStyle,
             style
         ];
-    }, [disabled, buttonStyle, styles.container, styles.grayButton, styles.greenButton, styles.blueButton, styles.darkBlueBtn, style]);
+    }, [disabled, buttonStyle, styles.container, styles.grayButton, styles.blueButton, styles.darkBlueBtn, style]);
 
     const getTextColor = useMemo(() => {
         if (disabled) {
@@ -53,19 +56,8 @@ export const Button = ({
 
         let color;
         switch (buttonStyle) {
-            case BUTTON_STYLES.GREEN:
-                color = COLORS.WHITE;
-                break;
+            
             case BUTTON_STYLES.BLUE:
-                color = COLORS.WHITE;
-                break;
-            case BUTTON_STYLES.WHITE:
-                // color = COLORS.LIGHT_GRAY;
-                break;
-            case BUTTON_STYLES.BLUE_1:
-                // color = COLORS.GREEN_1;
-                break;
-            case BUTTON_STYLES.GREEN_1:
                 color = COLORS.WHITE;
                 break;
             case BUTTON_STYLES.GRAY:
