@@ -110,7 +110,7 @@ export const HtmlStyles = {
     marginTop: 5,
   },
   s: {
-    // ...Styles.typography.regular,
+    ...Styles.typography.regular,
     fontSize: Configs.FontSize.size12,
     padding: 15,
   },

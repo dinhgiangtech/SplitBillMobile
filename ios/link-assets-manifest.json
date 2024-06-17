@@ -2,6 +2,18 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "assets/fonts/Averta-Bold.ttf",
+      "sha1": "492a9a3ef54fb2dadadd7827072202542b0198cc"
+    },
+    {
+      "path": "assets/fonts/Averta-Regular.ttf",
+      "sha1": "7a634a0fda0d402618ab97ad18357a39d461479f"
+    },
+    {
+      "path": "assets/fonts/Averta-Semibold.ttf",
+      "sha1": "d13436176e0b5a2c2b060206ab158440ab5eb9fc"
+    },
+    {
       "path": "assets/fonts/Inter-Black.ttf",
       "sha1": "f79fa58ace5f55e338c99bf71e7e0702841df6f2"
     },

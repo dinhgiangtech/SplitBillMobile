@@ -29,12 +29,9 @@ export function actuatedNormalize(size: number) {
 export const Configs = {
   heightHeader: 45,
   FontFamily: {
-    regular: 'Inter-Regular',
-    medium: 'Inter-Medium',
-    semiBold: 'Inter-SemiBold',
-    extraBold: 'Inter-ExtraBold',
-    bold: 'Inter-Bold',
-    black: 'Inter-Black',
+    regular: 'Averta-Regular',
+    semiBold: 'Averta-Semibold',
+    bold: 'Averta-Bold',
   },
   FontSize: {
     size2: actuatedNormalize(2),

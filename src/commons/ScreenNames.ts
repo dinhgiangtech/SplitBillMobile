@@ -9,7 +9,8 @@ const ScreenNames = {
     group:"Group",
     scan:"Scan",
     notification:"Notification",
-    setting:"Setting"
+    setting:"Setting",
+    login:"Login"
 };
 
 export const TabNamesArray = ['HomeTab', 'ContractsTab', 'LoanTab', 'HistoryTab', 'AccountTab'];

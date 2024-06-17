@@ -15,7 +15,7 @@ export const myTextFieldStyle = () => {
                     borderRadius: 5,
                     paddingVertical: 0,
                     height: Configs.FontSize.size40,
-                    borderColor: COLORS.LIGHT_GRAY,
+                    borderColor: COLORS.GRAY_200,
                     borderWidth: 1
                 },
                 containerMultiline: {
@@ -31,7 +31,7 @@ export const myTextFieldStyle = () => {
                 },
                 inputStyle: {
                     flex: 1,
-                    color:COLORS.BLACK
+                    color:COLORS.BLACK,
                 },
                 inputFont: {
                     ...Styles.typography.regular,
@@ -52,8 +52,7 @@ export const myTextFieldStyle = () => {
                 },
                 flexRow: {
                     flexDirection: 'row',
-                    paddingHorizontal: 10,
-                    alignItems:'center'
+                    // alignItems:'center'
                 },
                 leftIconContainer: {
                     width: 20,
@@ -79,7 +78,8 @@ export const myTextFieldStyle = () => {
                     position: 'relative',
                     right: 0,
                     top: 0,
-                    zIndex: 9999
+                    zIndex: 9999,
+                    justifyContent:"center"
                 }
             })
         , []);

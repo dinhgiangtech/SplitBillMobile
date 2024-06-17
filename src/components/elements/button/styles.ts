@@ -12,10 +12,10 @@ export const useStyleButton = () => {
                 // default
                 container: {
                     alignItems: 'center',
-                    paddingHorizontal: 15,
+                    paddingHorizontal: 18,
                     justifyContent: 'center',
                     height: Configs.FontSize.size45,
-                    borderRadius: 25,
+                    borderRadius: 8,
                     flexDirection: 'row'
                 },
                 icon: {
@@ -31,26 +31,18 @@ export const useStyleButton = () => {
                     fontSize: Configs.IconSize.size30
                 },
                 text: {
-                    ...Styles.typography.medium,
+                    // ...Styles.typography.medium,
                     textAlign: 'center',
                     flex: 1,
-                    color: COLORS.WHITE
+                    color: COLORS.WHITE,
+                    fontFamily:Configs.FontFamily.bold
                 },
-                // background & border
-                greenButton: {
-                    backgroundColor: COLORS.GREEN
-                },
-                greenButton_1: {
-                    backgroundColor: COLORS.GREEN_1
-                },
-                blueButton: {
-                    backgroundColor: COLORS.BLUE
-                },
+                
                 grayButton: {
-                    backgroundColor: COLORS.GRAY_2
+                    backgroundColor: COLORS.BLUE_200
                 },
                 darkBlueBtn: {
-                    backgroundColor: COLORS.BLUE_1
+                    backgroundColor: COLORS.BLUE_200
                 }
             }),
         []

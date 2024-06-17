@@ -34,20 +34,6 @@ export const Button = ({
         }
         let containerStyle = {};
         switch (buttonStyle) {
-            case BUTTON_STYLES.GREEN:
-                containerStyle = styles.greenButton;
-                break;
-            case BUTTON_STYLES.GREEN_1:
-                containerStyle = styles.greenButton;
-                break;
-            case BUTTON_STYLES.BLUE:
-                containerStyle = styles.blueButton;
-                break;
-            case BUTTON_STYLES.BLUE_1:
-                containerStyle = styles.darkBlueBtn;
-                break;
-
-            case BUTTON_STYLES.GRAY:
             default:
                 containerStyle = styles.grayButton;
                 break;
@@ -62,7 +48,7 @@ export const Button = ({
 
     const getTextColor = useMemo(() => {
         if (disabled) {
-            return COLORS.LIGHT_GRAY;
+            // return COLORS.LIGHT_GRAY;
         }
 
         let color;
@@ -74,17 +60,17 @@ export const Button = ({
                 color = COLORS.WHITE;
                 break;
             case BUTTON_STYLES.WHITE:
-                color = COLORS.LIGHT_GRAY;
+                // color = COLORS.LIGHT_GRAY;
                 break;
             case BUTTON_STYLES.BLUE_1:
-                color = COLORS.GREEN_1;
+                // color = COLORS.GREEN_1;
                 break;
             case BUTTON_STYLES.GREEN_1:
                 color = COLORS.WHITE;
                 break;
             case BUTTON_STYLES.GRAY:
             default:
-                color = COLORS.LIGHT_GRAY;
+                // color = COLORS.LIGHT_GRAY;
                 break;
         }
         return textColor || color;
@@ -107,7 +93,7 @@ export const Button = ({
             onPress={_onPress}>
             {leftIcon}
             <Text style={getTextStyle}>
-                {isLowerCase ? label : `${label}`.toUpperCase()}
+                {isLowerCase ? label : `${label}`}
             </Text>
         </Touchable>
     );
