@@ -1,26 +1,36 @@
 const ScreenNames = {
-    splash: 'Splash',
-    onboarding: 'Onboarding',
-    tabs: 'Tabs',
-    auth: 'Auth',
-    home: 'Home',
-    contracts: 'Contracts',
-    account:'Account',
-    group:"Group",
-    scan:"Scan",
-    notification:"Notification",
-    setting:"Setting",
-    login:"Login"
+  splash: 'Splash',
+  onboarding: 'Onboarding',
+  tabs: 'Tabs',
+  auth: 'Auth',
+  home: 'Home',
+  contracts: 'Contracts',
+  account: 'Account',
+  group: 'Group',
+  scan: 'Scan',
+  notification: 'Notification',
+  setting: 'Setting',
+  login: 'Login',
+  register: 'Register',
+  addExpense: 'AddExpense',
+  groupDetail: 'GroupDetail',
+  listContact: 'ListContact',
 };
 
-export const TabNamesArray = ['HomeTab', 'ContractsTab', 'LoanTab', 'HistoryTab', 'AccountTab'];
+export const TabNamesArray = [
+  'HomeTab',
+  'ContractsTab',
+  'LoanTab',
+  'HistoryTab',
+  'AccountTab',
+];
 
 export const TabNames = {
-    homeTab: TabNamesArray[0],
-    contractsTab: TabNamesArray[1],
-    loanTab: TabNamesArray[2],
-    historyTab: TabNamesArray[3],
-    accountTab: TabNamesArray[4]
+  homeTab: TabNamesArray[0],
+  contractsTab: TabNamesArray[1],
+  loanTab: TabNamesArray[2],
+  historyTab: TabNamesArray[3],
+  accountTab: TabNamesArray[4],
 };
 
 export default ScreenNames;

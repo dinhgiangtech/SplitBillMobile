@@ -9,9 +9,6 @@ import {Touchable} from '../elements/touchable';
 import {HeaderProps} from './types';
 import IcBack from '@/assets/icons/ic_back.svg';
 
-
-const IMG_HEADER_HEIGHT = (SCREEN_WIDTH / 375) * 85;
-
 export const HeaderBar = ({
   onBackPressed,
   onGoBack,
@@ -19,9 +16,12 @@ export const HeaderBar = ({
   hasBack,
   noHeader,
   exitApp,
+  rightComponent,
+  hasBorder = true,
 }: HeaderProps) => {
   const _onBackPressed = useCallback(() => {
     if (!exitApp) {
+
       if (hasBack && onBackPressed) {
         onBackPressed();
       } else if (onGoBack) {
@@ -44,26 +44,32 @@ export const HeaderBar = ({
     ),
     [title],
   );
-  const renderBack = useMemo(() => (
-    <Touchable style={styles.goBack} onPress={_onBackPressed}
-        size={40}>
-        <IcBack
-            width={30}
-            height={20} />
-    </Touchable>
-), [_onBackPressed]);
-  return (
-    <View style={styles.container}>
 
-            {(isIOS) ? null
-                : <StatusBar
-                    translucent
-                    backgroundColor={'transparent'}
-                    barStyle={'light-content'} />}
-            {!noHeader && <View style={styles.headerContainer}>
-                {renderTitle}
-            </View>}
-            {(!exitApp || hasBack) && renderBack}
+  const renderBack = useMemo(
+    () => (
+      <Touchable style={styles.goBack} onPress={_onBackPressed}>
+        <IcBack width={16} height={16} />
+      </Touchable>
+    ),
+    [_onBackPressed],
+  );
+
+  const renderRight = useMemo(() => {
+    return <View style={styles.right}>{rightComponent}</View>;
+  }, [rightComponent]);
+
+  return (
+    <View style={[styles.container, {borderBottomWidth: hasBorder ? 1 : 0}]}>
+      {isIOS ? null : (
+        <StatusBar
+          translucent
+          backgroundColor={'transparent'}
+          barStyle={'light-content'}
+        />
+      )}
+      {(!exitApp || hasBack) && renderBack}
+      {renderTitle}
+      {renderRight}
     </View>
   );
 };
@@ -72,10 +78,11 @@ export default HeaderBar;
 
 const styles = StyleSheet.create({
   container: {
-    height: IMG_HEADER_HEIGHT,
-    borderWidth:1,
-    borderColor:COLORS.GRAY_50,
-    paddingLeft:8
+    borderBottomWidth: 1,
+    borderColor: COLORS.GRAY_50,
+    flexDirection: 'row',
+    marginTop: STATUSBAR_HEIGHT,
+    paddingBottom: 22,
   },
   imageBg: {
     position: 'absolute',
@@ -87,20 +94,26 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    marginTop: STATUSBAR_HEIGHT,
+  },
+  right: {
+    flex: 0.5,
+    alignItems: 'flex-end',
+    marginRight: 16,
   },
   goBack: {
-    // justifyContent: 'center',
+    flex: 0.5,
+    alignItems: 'flex-start',
+    marginLeft: 16,
+    justifyContent: 'center',
   },
   titleContainer: {
-    position: 'absolute',
-    left: 30,
-    right: 30,
-    top:45
+    flex: 1,
+    alignItems:"center"
   },
   titleCenter: {
     fontFamily: Configs.FontFamily.bold,
     fontSize: Configs.FontSize.size16,
-    textAlign: 'center',
     color: COLORS.GRAY_800,
   },
 });

@@ -36,70 +36,70 @@ function removeAscent (str: string) {
     return str;
 }
 
-function userNameValidate (userName: string) {
+function userNameValidate (userName: string, messages: any) {
     let errMsg = '';
     if (Validate.isStringEmpty(userName)) {
-        errMsg = Languages.errorMsg.userNameRequired;
+        errMsg = messages.userNameRequired;
     } else if (userName.length < 8) {
-        errMsg = Languages.errorMsg.userNameLength;
+        errMsg = messages.userNameLength;
     } else if (!validateEmoji(userName) && !validateNumber(userName)) {
-        errMsg = Languages.errorMsg.userNameRegex;
+        errMsg = messages.userNameRegex;
     } else if (!validateSpecialCharacters(userName)) {
-        errMsg = Languages.errorMsg.userNameRegex;
+        errMsg = messages.userNameRegex;
     }
     return errMsg;
 }
-function emailValidate (email: string) {
+function emailValidate (email: string, messages: any) {
     let errMsg = '';
     if (Validate.isStringEmpty(email)) {
-        errMsg = Languages.errorMsg.emailNull;
+        errMsg = messages.emptyEmail;
     } else if (!validateEmail(email)) {
-        errMsg = Languages.errorMsg.emailRegex;
+        errMsg = messages.invalidEmail;
     }
     return errMsg;
 }
-function cardValidate (card: string) {
+function cardValidate (card: string, messages: any) {
     let errMsg = '';
     if (Validate.isStringEmpty(card)) {
-        errMsg = Languages.errorMsg.cardNull;
+        errMsg = messages.cardNull;
     } else if (Number(card.length) !== 9 && card.length !== 12) {
-        errMsg = Languages.errorMsg.cardCheck;
+        errMsg = messages.cardCheck;
     } else if (validateNumber(card)) {
-        errMsg = Languages.errorMsg.cardRegex;
+        errMsg = messages.cardRegex;
     }
     return errMsg;
 }
 
-function passValidate (pwd: string) {
+function passValidate (pwd: string, messages: any) {
     let errMsg = '';
     if (Validate.isStringEmpty(pwd)) {
-        errMsg = Languages.errorMsg.pwdNull;
+        errMsg = messages.pwdNull;
     } else if (pwd.length < 8) {
-        errMsg = Languages.errorMsg.pwdCheck;
+        errMsg = messages.pwdCheck;
     }
     return errMsg;
 }
-function passConFirmValidate (pwd: string, conFirmPwd: string) {
+function passConFirmValidate (pwd: string, conFirmPwd: string, messages: any) {
     let errMsg = '';
     if (Validate.isStringEmpty(conFirmPwd)) {
-        errMsg = Languages.errorMsg.pwdNull;
+        errMsg = messages.pwdNull;
     } else if (pwd !== conFirmPwd) {
-        errMsg = Languages.errorMsg.conFirmPwd;
+        errMsg = messages.conFirmPwd;
     }
     return errMsg;
 }
-function passConFirmPhone (phone: string) {
+function passConFirmPhone (phone: string, messages: any) {
     let errMsg = '';
     if (Validate.isStringEmpty(phone)) {
-        errMsg = Languages.errorMsg.phoneIsEmpty;
+        errMsg = messages.phoneIsEmpty;
     } else if (!validatePhone(phone)) {
-        errMsg = Languages.errorMsg.phoneRegex;
+        errMsg = messages.phoneRegex;
     } else if (phone.length < 10 || phone.length > 10) {
-        errMsg = Languages.errorMsg.phoneCount;
+        errMsg = messages.phoneCount;
     }
     return errMsg;
 }
-function birthdayValidator (value: string) {
+function birthdayValidator (value: string, messages: any) {
     let errMsg = '';
     const regexVar = /^([0-9]{2})\/([0-9]{2})\/([0-9]{4})$/; // add anchors; use literal
     const regexVarTest = regexVar.test(value); // pass the string, not the Date
@@ -110,30 +110,30 @@ function birthdayValidator (value: string) {
     const cutOff95 = new Date();
     cutOff95.setFullYear(todayYear - 95);
     if (Validate.isStringEmpty(value)) {
-        errMsg = Languages.errorMsg.birthdayEmpty;
+        errMsg = messages.birthdayEmpty;
     } else if (!regexVarTest) {
     // Test this before the other tests
-        errMsg = Languages.errorMsg.birthdayNotNumber;
+        errMsg = messages.birthdayNotNumber;
     } else if (userBirthDate > cutOff19) {
-        errMsg = Languages.errorMsg.birthdayAge18;
+        errMsg = messages.birthdayAge18;
     } else if (userBirthDate < cutOff95) {
-        errMsg = Languages.errorMsg.birthdayAge95;
+        errMsg = messages.birthdayAge95;
     } else {
         errMsg = '';
     }
     return errMsg;
 }
-function validateMoneyLoan (value: string, money: number) {
+function validateMoneyLoan (value: string, money: number, messages: any) {
     let err = '';
     const temp = Utils.formatTextToNumber(value) || 0;
     if (parseInt(temp.toString(), 10) === 0) {
-        err = Languages.errorMsg.notEqualZero;
+        err = messages.notEqualZero;
     }
     if (Validate.isStringEmpty(value)) {
-        err = Languages.errorMsg.loanMoneyEmpty;
+        err = messages.loanMoneyEmpty;
     }
-    if (temp > money) {
-        err = Languages.errorMsg.loanMoneyNotValid;
+    if (typeof temp === 'number' && temp > money) {
+        err = messages.loanMoneyNotValid;
     }
     return err;
 }
@@ -144,10 +144,10 @@ function inputNameEmpty (value: any, errEmpty: string) {
     }
     return errMsg;
 }
-function validateCustomCode (value: string) {
+function validateCustomCode (value: string, messages: any) {
     let error = '';
     if (Validate.isStringEmpty(value)) {
-        error = Languages.errorMsg.customerCodeEmpty;
+        error = messages.customerCodeEmpty;
     }
     return error;
 }

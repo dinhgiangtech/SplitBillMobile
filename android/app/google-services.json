@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "622803616149",
+    "project_id": "dgiang-3a11c",
+    "storage_bucket": "dgiang-3a11c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:622803616149:android:b434f019f48a387066b69c",
+        "android_client_info": {
+          "package_name": "com.splitty.vn"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "622803616149-mpbn1lnfbvbtkibrpnt84o7ugpriceuo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.splitty.vn",
+            "certificate_hash": "a49ad8dabaffc7b64b0a4a84d5bdc56cdb53f287"
+          }
+        },
+        {
+          "client_id": "622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2JG20c5ekLpJ7xjWr1EHJyAZR9WUH3vE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "622803616149-2dphmr7oe2tgurjsgjv7mbaavhrc98b0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "vn.dinhgiang.splitty"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

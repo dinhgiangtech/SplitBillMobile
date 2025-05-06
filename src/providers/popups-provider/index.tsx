@@ -19,7 +19,7 @@ export const PopupsProvider = ({ children }: any) => {
     const toastRef = useRef(null);
     const [toastType, setToastType] = useState('MSG');
 
-    const showToast = useCallback((obj) => {
+    const showToast = useCallback((obj: { type: string; msg: string }) => {
         const { type, msg } = obj;
         if (toastRef?.current && !Validate.isStringEmpty(msg)) {
             setToastType(type);
@@ -30,7 +30,7 @@ export const PopupsProvider = ({ children }: any) => {
     useEffect(() => {
         EventEmitter.addListener(Events.TOAST, showToast);
         return () => {
-            EventEmitter.removeListener(Events.TOAST, showToast);
+            EventEmitter.removeAllListeners(Events.TOAST);
         };
     }, [showToast]);
 
@@ -43,7 +43,7 @@ export const PopupsProvider = ({ children }: any) => {
         data: {}
     }));
 
-    const handleShowDialog = useCallback((data) => {
+    const handleShowDialog = useCallback((data: any) => {
         store.isVisible = true;
         store.data = data;
     }, [store]);
@@ -81,7 +81,7 @@ export const PopupsProvider = ({ children }: any) => {
                 color = COLORS.RED;
                 break;
             case 'SUCCESS':
-                color = COLORS.GREEN;
+                color = COLORS.GREEN_500;
                 break;
             default: break;
         }

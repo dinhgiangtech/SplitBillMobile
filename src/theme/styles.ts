@@ -82,78 +82,20 @@ export const Styles = {
 export const HtmlStyles = {
   a: {
     // ...Styles.typography.regular,
-    color: COLORS.BLACK,
+    color: COLORS.GRAY_400,
     fontSize: Configs.FontSize.size13,
-    textAlign: 'center',
+    fontFamily: Configs.FontFamily.semiBold,
   },
   b: {
     // ...Styles.typography.medium,
-    color: COLORS.BLACK,
+    color: COLORS.BLUE_400,
     fontSize: Configs.FontSize.size13,
-    textAlign: 'center',
+    fontFamily: Configs.FontFamily.semiBold,
   },
   w: {
     // ...Styles.typography.regular,
     color: COLORS.WHITE,
     fontSize: Configs.FontSize.size13,
     textAlign: 'center',
-  },
-  g: {
-    // ...Styles.typography.medium,
-    color: COLORS.GREEN,
-    fontSize: Configs.FontSize.size12,
-  },
-  r: {
-    // ...Styles.typography.medium,
-    color: COLORS.RED,
-    fontSize: Configs.FontSize.size13,
-    marginTop: 5,
-  },
-  s: {
-    ...Styles.typography.regular,
-    fontSize: Configs.FontSize.size12,
-    padding: 15,
-  },
-  t: {
-    // ...Styles.typography.regular,
-    fontSize: Configs.FontSize.size12,
-    textAlign: 'center',
-  },
-  m: {
-    // ...Styles.typography.medium,
-    fontSize: Configs.FontSize.size12,
-    color: COLORS.DARK_GRAY,
-  },
-  p: {
-    // ...Styles.typography.regular,
-    color: COLORS.RED,
-    fontSize: Configs.FontSize.size13,
-  },
-};
-
-export const HtmlStylesSeen = {
-  w: {
-    // ...Styles.typography.medium,
-    color: COLORS.GRAY_2,
-    fontSize: Configs.FontSize.size14,
-    marginTop: 5,
-  },
-  b: {
-    // ...Styles.typography.medium,
-    color: COLORS.GRAY_2,
-    fontSize: Configs.FontSize.size14,
-    marginTop: 5,
-  },
-  span: {
-    // ...Styles.typography.medium,
-    color: COLORS.BLUE,
-    fontSize: Configs.FontSize.size14,
-    marginTop: 5,
-  },
-  a: {
-    // ...Styles.typography.medium,
-    color: COLORS.BLUE,
-    fontSize: Configs.FontSize.size14,
-    marginTop: 5,
   },
 };

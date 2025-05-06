@@ -93,18 +93,20 @@ class SessionManager {
         });
     }
 
-    async setAccessToken(token?: string, pwd?: string) {
-        // let rsaPwd = pwd ? await RsaUtils.encryptData(pwd) : null;
-        // if (rsaPwd) {
-        //     rsaPwd = rsaPwd.split('\n').join('').split('\r').join('').split(' ').join('');
-        // }
-        // if (token) {
-        //     this.accessToken = `${token}:${rsaPwd}`;
-        //     StorageUtils.saveDataToKey(StorageKeys.KEY_ACCESS_TOKEN, this.accessToken);
-        // } else {
-        //     this.accessToken = undefined;
-        //     StorageUtils.clearDataOfKey(StorageKeys.KEY_ACCESS_TOKEN);
-        // }
+    async setAccessToken(token?: string) {
+        if (token) {
+            this.accessToken = `${token}`;
+            StorageUtils.saveDataToKey(StorageKeys.KEY_ACCESS_TOKEN, this.accessToken);
+        } else {
+            this.accessToken = undefined;
+            StorageUtils.clearDataOfKey(StorageKeys.KEY_ACCESS_TOKEN);
+        }
+    }
+    async getUserInfo() {
+        return this.userInfo;
+    }
+    async getAccessToken() {
+        return this.accessToken;
     }
 
     setUserInfo(userInfo?: UserInfoModel) {
@@ -139,9 +141,6 @@ class SessionManager {
         StorageUtils.saveDataToKey(StorageKeys.KEY_SKIP_ONBOARDING, JSON.stringify(true));
     }
 
-    getUserInfo() {
-        return this.userInfo;
-    }
 
     setRatingPoint(rate: number) {
         this.ratingPoint = rate || 0;

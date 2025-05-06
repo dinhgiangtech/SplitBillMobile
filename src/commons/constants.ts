@@ -1,4 +1,3 @@
-
 export const PHONE_PREFIX = '+84';
 
 export const PHONE_REGEX = /^0+[3,5,7,8,9]{1}[0-9]{1}[1-9]{1}[0-9]{6}$/;
@@ -9,6 +8,19 @@ export const PASSWORD_REGEX = /^\w{6,20}$/;
 export const SECONDS_IN_DAY = 864e5;
 export const DELAY_CLICK = 3e2;
 export const INDEX_ITEM = 4;
+
+// Cấu hình cho Google Sign In
+export const configGoogleSignIn = {
+    webClientId: '622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com',
+    offlineAccess: true,
+    forceCodeForRefreshToken: true,
+    scopes: ['email', 'profile']
+    // iosClientId: '622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com',
+    // iosBundleId: 'com.splitty.vn',
+    // iosStandaloneAppClientId: '622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com',
+    // iosStandaloneAppClientId: '622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com',
+    // iosStandaloneAppClientId: '622803616149-0ep0mpjan7795033pc5k6vfj4o2cd853.apps.googleusercontent.com',
+};
 
 export enum StorageKeys {
     KEY_ACCESS_TOKEN = 'KEY_ACCESS_TOKEN',
@@ -57,5 +69,11 @@ export enum Events {
     TOAST = 'TOAST',
     LOGOUT = 'LOGOUT',
     SWITCH_KEYBOARD = 'SWITCH_KEYBOARD',
+}
+
+export enum ToastTypes {
+    MSG = 'MSG',
+    ERR = 'ERR',
+    SUCCESS = 'SUCCESS'
 }
 

@@ -1,6 +1,11 @@
 #import "AppDelegate.h"
 
 #import <React/RCTBundleURLProvider.h>
+#import <AuthenticationServices/AuthenticationServices.h>
+#import <SafariServices/SafariServices.h>
+#import <FBSDKCoreKit/FBSDKCoreKit-Swift.h>
+#import <Firebase.h>
+#import <GoogleSignIn/GoogleSignIn.h>
 
 @implementation AppDelegate
 
@@ -11,6 +16,12 @@
   // They will be passed down to the ViewController used by React Native.
   self.initialProps = @{};
 
+  // Cấu hình Firebase
+  [FIRApp configure];
+
+  // Cấu hình Facebook SDK
+  [[FBSDKApplicationDelegate sharedInstance] application:application didFinishLaunchingWithOptions:launchOptions];
+  
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }
 
@@ -26,6 +37,19 @@
 #else
   return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
 #endif
+}
+
+// Xử lý deep linking cho Facebook và Google Sign-In
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options
+{
+  // Xử lý URL cho Facebook
+  BOOL fbHandled = [[FBSDKApplicationDelegate sharedInstance] application:app openURL:url options:options];
+  
+  // Xử lý URL cho Google
+  BOOL googleHandled = [GIDSignIn.sharedInstance handleURL:url];
+  
+  // Trả về true nếu một trong hai xử lý được URL
+  return fbHandled || googleHandled;
 }
 
 @end

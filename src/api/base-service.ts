@@ -10,10 +10,20 @@ import ToastUtils from '../utils/ToastUtils';
 import { API_CONFIG } from './constants';
 import { HeaderType } from './types';
 import SessionManager, { DeviceInfos } from '@/managers/SessionManager';
+import i18n from '../i18n';
+
+// Định nghĩa interface cho response API
+export interface ApiResponse<T = any> {
+    errorCode: number;
+    message: string;
+    data: T;
+    errors?: string[];
+}
 
 export const ResponseCodes = {
-    Success: 200,
-
+    Success: 0, // Thành công
+    Failed: -1, // Thất bại
+    
     BadRequest: 400,
     NotFound: 404,
     ServerError: 500,
@@ -33,7 +43,8 @@ export const ResponseCodes = {
 };
 
 const HEADER = {
-    Accept: 'application/json'
+    Accept: 'application/json',
+    'Content-Type': 'application/json'
 };
 
 const getHeader = (tokenNotRequired?: boolean) => {
@@ -43,115 +54,68 @@ const getHeader = (tokenNotRequired?: boolean) => {
         DeviceName: DeviceInfos.DeviceName
     };
     if (!tokenNotRequired && SessionManager.accessToken) {
-        myHeader.Authorization = SessionManager.accessToken;
+        myHeader.Authorization = `Bearer ${SessionManager.accessToken}`;
     }
     return myHeader;
 };
+
 export class BaseService {
     latestParamBeforeEncrypted = null; // use for case resume current request
 
     api = (baseURL?: string, tokenNotRequired?: boolean) => {
         const defHeader = getHeader(tokenNotRequired);
         const _api = apiSauce.create({
-            baseURL: baseURL || API_CONFIG.BASE_URL,
+            baseURL: baseURL || API_CONFIG.DEV_URL,
             headers: defHeader,
             timeout: TIMEOUT_API
         });
 
         _api.addAsyncResponseTransform(async (response: any) => {
-            const { data, message, code, success, transactionId } =
-                await this.checkResponseAPI(response);
-
-            if (data?.token_app) {
-                await SessionManager.setAccessToken(data.token_app, data?._id?.$oid);
-            }
-
-            if (typeof data !== 'undefined') {
-                try {
-                    response.data = JSON.parse(data);
-                } catch (e) {
-                    // return non-json Data
-                    response.data = data;
+            if (response.data) {
+                const { errorCode, message, data } = response.data;
+                
+                // Xử lý lỗi dựa vào errorCode
+                this.handleErrorCode(errorCode, message);
+                
+                // Lưu token nếu có trong response
+                if (data?.token) {
+                    await SessionManager.setAccessToken(data.token);
                 }
+                
+                // Cập nhật thông tin thành công/thất bại cho response
+                response.success = errorCode === 0;
+                response.message = message;
             }
-
-            response.success = success;
-            response.message = message;
-            response.code = code;
-            response.transactionId = transactionId;
         });
 
         return _api;
     };
 
-    checkResponseAPI(response: any) {
-        console.log('API: ', response);
-        if (
-            response.problem === 'NETWORK_ERROR' ||
-            response.problem === 'TIMEOUT_ERROR'
-        ) {
-            ToastUtils.showErrorToast(Languages.errorMsg.noInternet);
-            return { success: false, data: null };
+    handleErrorCode(errorCode: number, message: string) {
+        // Lấy message đa ngôn ngữ nếu là key
+        let errorMsg = message;
+        if (typeof message === 'string' && message.startsWith('errors.')) {
+            errorMsg = i18n.t(message);
         }
-        if (!response.config) {
-            return { success: false, data: null };
+        console.log("errorCode", errorMsg)
+        // Xử lý theo mã lỗi
+        if (errorCode === 0) {
+            // Thành công, không làm gì
+            return;
         }
-
-        const endPoint = response.config.url;
-        switch (response.status) {
+        switch (errorCode) {
             case ResponseCodes.TokenInvalid:
-            case ResponseCodes.BadRequest: {
-                let message = '';
-                if (
-                    response.data &&
-                    response.data.error_description &&
-                    response.data.error
-                ) {
-                    // if (endPoint === API_CONFIG.TOKEN) {
-                    //     // join error message & code for display in login form
-                    //     message = `${response.data.error}-${response.data.error_description}`;
-                    // } else {
-                    //     ToastUtils.showErrorToast(response.data.error_description);
-                    // }
-                } else {
-                    // ToastUtils.showErrorToast(Languages.errorMsg.sessionExpired);
-                }
-                // EventEmitter.emit(Events.LOGOUT);
-                return { success: false, data: null, message };
-            }
-            case ResponseCodes.Expires: {
+                ToastUtils.showErrorToast(i18n.t('errors.unauthorized') || errorMsg);
                 EventEmitter.emit(Events.LOGOUT);
-                // ToastUtils.showErrorToast(Languages.errorMsg.sessionExpired);
-                return { success: false, data: null };
-            }
+                break;
+            case ResponseCodes.Permission:
+                ToastUtils.showErrorToast(i18n.t('errors.forbidden') || errorMsg);
+                break;
             default:
+                // Các lỗi khác, hiển thị message từ server nếu có
+                ToastUtils.showErrorToast(errorMsg || i18n.t('errors.default'));
                 break;
         }
-
-        const code = Number(response.data?.status);
-        let showToast = true;
-
-        switch (code) {
-            case ResponseCodes.Success:
-                showToast = false;
-                break;
-            case ResponseCodes.DecryptFail:
-                // ToastUtils.showErrorToast(Languages.errorMsg.noInternet);
-                return { success: false, data: null };
-            default:
-                if (response.data?.message && showToast) {
-                    ToastUtils.showErrorToast(response.data?.message);
-                }
-                break;
-        }
-
-        return {
-            ...response.data,
-            success:
-                !Validate.isEmpty(response.data?.token) ||
-                code === ResponseCodes.Success,
-            code
-        };
     }
 
     buildUrlEncoded = (data: any) => {
@@ -163,6 +127,7 @@ export class BaseService {
     buildFormData = (data: any) => {
         const formData = new FormData();
         const keys = Object.keys(data);
+        
         if (keys && keys.length > 0) {
             keys.forEach((key) => {
                 if (data[key] instanceof Array) {
@@ -171,20 +136,23 @@ export class BaseService {
                             formData.append(`${key}`, data[key][i]);
                         }
                     }
-                } else if (key !== 'file') {
-                    formData.append(key, data[key]);
-                } else if (data[key]) {
+                } else if (key === 'avatar' && data[key]) {
+                    // Xử lý file avatar đặc biệt
+                    const fileUri = data[key]?.uri || data[key];
+                    const fileType = data[key]?.type || 'image/jpeg';
+                    const fileName = data[key]?.name || 'avatar.jpg';
+                    
                     formData.append(key, {
-                        uri: data[key]?.path || data[key],
-                        type: 'image/jpeg'
+                        uri: fileUri,
+                        type: fileType,
+                        name: fileName
                     } as any);
+                } else if (data[key] !== undefined && data[key] !== null) {
+                    formData.append(key, data[key]);
                 }
             });
         }
-
-        // formData.append('type', '2'); // Type of app
-
-        // console.log('formData = ', formData);
+        
         return formData;
     };
 
@@ -231,4 +199,24 @@ export class BaseService {
         return { success: false, data: null };
     };
     
+    // Các hàm tiện ích cho API
+    get = async <T>(endpoint: string, params?: any, tokenNotRequired?: boolean) => {
+        const response = await this.api(undefined, tokenNotRequired).get<ApiResponse<T>>(endpoint, params);
+        return response.data as ApiResponse<T>;
+    };
+    
+    post = async <T>(endpoint: string, data?: any, tokenNotRequired?: boolean) => {
+        const response = await this.api(undefined, tokenNotRequired).post<ApiResponse<T>>(endpoint, data);
+        return response.data as ApiResponse<T>;
+    };
+    
+    postForm = async <T>(endpoint: string, data?: any, tokenNotRequired?: boolean) => {
+        const formData = this.buildFormData(data);
+        const apiInstance = this.api(undefined, tokenNotRequired);
+        apiInstance.setHeaders({
+            'Content-Type': 'multipart/form-data'
+        });
+        const response = await apiInstance.post<ApiResponse<T>>(endpoint, formData);
+        return response.data as ApiResponse<T>;
+    };
 }

@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { TextStyle, Text } from 'react-native';
+import { TextStyle, Text, ActivityIndicator } from 'react-native';
 
 import { Configs } from '@/commons/Configs';
 import { COLORS } from '@/theme';
@@ -84,9 +84,17 @@ export const Button = ({
             radius={radius || styles.container.borderRadius}
             onPress={_onPress}>
             {leftIcon}
-            <Text style={getTextStyle}>
-                {isLowerCase ? label : `${label}`}
-            </Text>
+            {isLoading ? (
+                <ActivityIndicator
+                    size="small"
+                    color={buttonStyle === BUTTON_STYLES.BLUE ? COLORS.WHITE : COLORS.GRAY_500}
+                    style={{ marginVertical: 2 }}
+                />
+            ) : (
+                <Text style={getTextStyle}>
+                    {isLowerCase ? label : `${label}`}
+                </Text>
+            )}
         </Touchable>
     );
 };

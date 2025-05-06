@@ -31,7 +31,10 @@ export const myTextFieldStyle = () => {
                 },
                 inputStyle: {
                     flex: 1,
-                    color:COLORS.BLACK,
+                    color: COLORS.BLACK,
+                    height: 44,
+                    paddingVertical: 10,
+                    fontSize: Configs.FontSize.size14
                 },
                 inputFont: {
                     ...Styles.typography.regular,
@@ -45,8 +48,8 @@ export const myTextFieldStyle = () => {
                     padding: 5
                 },
                 errorMessage: {
-                    fontSize: Configs.FontSize.size10,
-                    fontFamily: Configs.FontFamily.semiBold,
+                    fontSize: Configs.FontSize.size13,
+                    fontFamily: Configs.FontFamily.regular,
                     color: COLORS.RED,
                     marginTop:2
                 },
@@ -80,7 +83,14 @@ export const myTextFieldStyle = () => {
                     top: 0,
                     zIndex: 9999,
                     justifyContent:"center"
-                }
+                },
+                errorText: {
+                    color: '#FF3B30',
+                    fontSize: 13,
+                    fontFamily: Configs.FontFamily.semiBold,
+                    marginTop: 4,
+                    marginLeft: 4,
+                },
             })
         , []);
 };

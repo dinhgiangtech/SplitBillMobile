@@ -24,8 +24,11 @@ const Languages = {
     password: 'Mật khẩu',
     enterPassword: 'Nhập mật khẩu',
     continue: 'Tiếp tục',
-    phoneNumber:"Số điện thoại",
-    enterPhoneNumber:"Nhập số điện thoại"
+    phoneNumber: 'Số điện thoại',
+    enterPhoneNumber: 'Nhập số điện thoại',
+    confirmPassword: 'Xác nhận lại mật khẩu',
+    enterConfirmPassword: 'Nhập lại mật khẩu',
+    passwordNotMatch: 'Mật khẩu không khớp',
   },
   errorMsg: {
     noInternet: 'Kết nối bị gián đoạn, vui lòng thử lại!',
@@ -60,7 +63,7 @@ const Languages = {
     noBill: 'Bạn không có hoá đơn nợ cước nào',
     uploading: 'Đang tải ảnh lên',
     payOff: 'Bạn đã thanh toán tất cả các hoá đơn',
-    errQuery:'Truy vấn thất bại'
-},
+    errQuery: 'Truy vấn thất bại',
+  },
 };
 export default Languages;

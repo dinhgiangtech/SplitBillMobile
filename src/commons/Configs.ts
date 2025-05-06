@@ -5,7 +5,7 @@ import DimensionUtils, {SCREEN_WIDTH} from '@/utils/DimensionUtils';
 export const isIOS = Platform.OS === 'ios';
 
 export const STATUSBAR_HEIGHT = isIOS
-  ? 20
+  ? 60
   : StatusBar.currentHeight
   ? StatusBar.currentHeight
   : 0;

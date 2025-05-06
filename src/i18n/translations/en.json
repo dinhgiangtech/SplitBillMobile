@@ -1,0 +1,253 @@
+{
+    "common": {
+        "cancel": "Cancel",
+        "confirm": "Confirm",
+        "save": "Save",
+        "delete": "Delete",
+        "edit": "Edit",
+        "close": "Close",
+        "loading": "Loading...",
+        "success": "Success",
+        "error": "Error",
+        "search": "Search",
+        "back": "Back",
+        "next": "Next",
+        "yes": "Yes",
+        "no": "No"
+    },
+    "tabs": {
+        "home": "Home",
+        "group": "Groups",
+        "notify": "Activity",
+        "account": "Account",
+        "scan": "Scan",
+        "setting": "Settings"
+    },
+    "noInternet": {
+        "desNoInternet": "Connection interrupted, please try again!"
+    },
+    "onboard": {
+        "register": "Register",
+        "login": "Login",
+        "policy": "Terms",
+        "privacy": "Privacy Policy",
+        "contact": "Contact"
+    },
+    "register": {
+        "register": "Register",
+        "email": "Email address",
+        "enterEmail": "Enter email address",
+        "password": "Password",
+        "enterPassword": "Enter password",
+        "continue": "Continue",
+        "phoneNumber": "Phone number",
+        "enterPhoneNumber": "Enter phone number",
+        "confirmPassword": "Confirm password",
+        "enterConfirmPassword": "Re-enter password",
+        "passwordNotMatch": "Passwords do not match",
+        "fullName": "Full name",
+        "enterFullName": "Enter full name",
+        "takePhoto": "Take photo",
+        "chooseFromLibrary": "Choose from library",
+        "success": "Registration successful"
+    },
+    "auth": {
+        "login": "Login",
+        "register": "Register",
+        "forgotPassword": "Forgot password?",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "fullName": "Full name",
+        "phoneNumber": "Phone number",
+        "loginSuccess": "Login successful",
+        "registerSuccess": "Registration successful",
+        "logout": "Logout",
+        "loginWith": "Or login with",
+        "noAccount": "Don't have an account?",
+        "hasAccount": "Already have an account?",
+        "passwordNotMatch": "Passwords do not match",
+        "emptyEmail": "Please enter your email",
+        "emptyPassword": "Please enter your password",
+        "emptyFullName": "Please enter your full name",
+        "avatarUpload": "Choose avatar",
+        "emptyPwd": "Please enter your password",
+        "pwdCheck": "Invalid password",
+        "pwdNull": "Password cannot be empty"
+    },
+    "errorMsg": {
+        "noInternet": "Connection interrupted, please try again!",
+        "sessionExpired": "Session expired, please login again!",
+        "userNameRequired": "Full name is required",
+        "userNameLength": "Full name must be at least 8 characters",
+        "userNameRegex": "Full name cannot contain special characters or numbers",
+        "emailNull": "Email is required",
+        "emailRegex": "Invalid email format",
+        "cardNull": "ID card number is required",
+        "cardRegex": "ID card number must be numeric",
+        "cardCheck": "Invalid ID card number",
+        "pwdNull": "Password is required",
+        "pwdCheck": "Password must be at least 8 characters",
+        "conFirmPwd": "Confirm password does not match new password",
+        "phoneIsEmpty": "Phone number is required",
+        "phoneRegex": "Invalid phone number format",
+        "phoneCount": "Phone number should be 10 digits",
+        "birthdayEmpty": "Date of birth is required",
+        "birthdayNotNumber": "Date of birth format is incorrect, example: 01/01/1970",
+        "birthdayAge18": "Must be at least 18 years old",
+        "birthdayAge95": "Cannot exceed 95 years old",
+        "logoutMessage": "Are you sure you want to log out?",
+        "loanMoneyEmpty": "Loan amount cannot be empty",
+        "loanMoneyNotValid": "Loan amount cannot exceed maximum amount",
+        "notEqualZero": "Loan amount cannot be zero",
+        "missingMomo": "Please install Momo app to make payments",
+        "missingPaymentMethod": "Please select a payment method",
+        "customerCodeEmpty": "Customer code cannot be empty",
+        "providerEmpty": "Please select a provider",
+        "msgChannel": "Please select a channel",
+        "noBill": "You have no outstanding bills",
+        "uploading": "Uploading image",
+        "payOff": "You have paid all your bills",
+        "errQuery": "Query failed"
+    },
+    "home": {
+        "title": "Home",
+        "welcome": "Welcome",
+        "recentActivities": "Recent Activities",
+        "viewAll": "View all",
+        "emptyData": "No data available"
+    },
+    "groups": {
+        "title": "Groups",
+        "createGroup": "Create group",
+        "members": "Members",
+        "addMember": "Add member",
+        "groupName": "Group name",
+        "groupDescription": "Group description",
+        "emptyGroups": "You haven't joined any groups yet",
+        "totalExpense": "Total expense",
+        "yourBalance": "Your balance",
+        "youOwe": "You owe",
+        "owesYou": "Owes you"
+    },
+    "expenses": {
+        "title": "Expenses",
+        "addExpense": "Add expense",
+        "amount": "Amount",
+        "paidBy": "Paid by",
+        "splitEqually": "Split equally",
+        "splitUnequally": "Split unequally",
+        "date": "Date",
+        "description": "Description",
+        "category": "Category",
+        "receipt": "Receipt",
+        "addPhoto": "Add photo",
+        "selectCategory": "Select category",
+        "enterAmount": "Enter amount",
+        "categories": {
+            "food": "Food & Drinks",
+            "transport": "Transportation",
+            "shopping": "Shopping",
+            "entertainment": "Entertainment",
+            "bills": "Bills & Utilities",
+            "health": "Health",
+            "travel": "Travel",
+            "other": "Other"
+        }
+    },
+    "settings": {
+        "title": "Settings",
+        "language": "Language",
+        "selectLanguage": "Select language",
+        "notification": "Notifications",
+        "darkMode": "Dark mode",
+        "aboutUs": "About us",
+        "privacyPolicy": "Privacy policy",
+        "termsOfService": "Terms of service",
+        "contactUs": "Contact us",
+        "version": "Version",
+        "vietnamese": "Vietnamese",
+        "english": "English",
+        "logout": "Logout"
+    },
+    "errors": {
+        "networkError": "Network error. Please check your connection",
+        "serverError": "Server error",
+        "unauthorized": "Session expired",
+        "forbidden": "You don't have permission to access",
+        "notFound": "Not found",
+        "validation": "Invalid data",
+        "default": "Something went wrong, please try again later",
+        "field": {
+            "email": {
+                "invalid": "Invalid email address.",
+                "isExist": "Email already exists."
+            },
+            "phoneNumber": {
+                "invalid": "Invalid phone number.",
+                "isExist": "Phone number already exists."
+            },
+            "string": {
+                "empty": "This field cannot be empty.",
+                "invalid": "Invalid string.",
+                "length": "Invalid length."
+            },
+            "boolean": {
+                "invalid": "Invalid boolean value."
+            },
+            "object": {
+                "empty": "Object cannot be empty.",
+                "invalid": "Invalid object.",
+                "length": "Invalid object length."
+            },
+            "username": {
+                "isExist": "Username already exists."
+            },
+            "password": {
+                "match": "Passwords do not match.",
+                "length": "Password length is invalid.",
+                "invalid": "Invalid password.",
+                "beSame": "Passwords must be the same."
+            },
+            "otp": {
+                "invalid": "Invalid OTP.",
+                "expirate": "OTP has expired.",
+                "tooSoon": "OTP requested too soon."
+            },
+            "number": {
+                "empty": "Number cannot be empty.",
+                "invalid": "Invalid number."
+            },
+            "array": {
+                "empty": "Array cannot be empty.",
+                "invalid": "Invalid array."
+            },
+            "idToken": {
+                "invalid": "Invalid ID token."
+            },
+            "accessToken": {
+                "invalid": "Invalid access token."
+            }
+        },
+        "server": {
+            "internal": "Internal server error.",
+            "error": "Server error.",
+            "success": "Success.",
+            "forbidden": "You do not have permission.",
+            "unauthorize": "Unauthorized.",
+            "badRequest": "Bad request."
+        },
+        "user": {
+            "invalid": "Invalid user.",
+            "notFound": "User not found."
+        },
+        "auth": {
+            "missDeviceId": "Device ID is missing.",
+            "missFirebaseToken": "Firebase token is missing.",
+            "forbidden": "You do not have permission.",
+            "unauthorized": "Unauthorized.",
+            "facebookConnect": "Failed to connect to Facebook.",
+            "googleConnect": "Failed to connect to Google."
+        }
+    }
+} 

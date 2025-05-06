@@ -11,6 +11,8 @@ import Languages from '@/commons/Languages';
 import ScreenNames from '@/commons/ScreenNames';
 import {Touchable} from '@/components';
 import {COLORS, Styles} from '@/theme';
+import {getFocusedRouteNameFromRoute, useRoute} from '@react-navigation/native';
+import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 
 const TabsData = [
   {
@@ -70,13 +72,14 @@ const TabsData = [
   },
 ];
 
-const MyTabBar = ({state, navigation, descriptors}: any) => {
+const MyTabBar = ({state, navigation, descriptors}: BottomTabBarProps) => {
+  const tabBarStyle = descriptors[state.routes[state.index].key].options
+    .tabBarStyle as ViewStyle;
   return (
-    <View style={styles.tabContainer}>
+    <View style={[styles.tabContainer, tabBarStyle]}>
       {state.routes.map((route: {name: string; key: any}, index: any) => {
         const tab = TabsData.filter(item => item.label === route.name)[0];
         const isFocused = state.index === index;
-
         const onPress = useCallback(() => {
           navigation.navigate(route.name);
         }, [index, isFocused, route.key, route.name]);
@@ -100,7 +103,7 @@ const MyTabBar = ({state, navigation, descriptors}: any) => {
             style={styles.tab}
             key={route.key}>
             {tab?.renderIcon(color)}
-            <Text style={[styles.tabLabel,{color:color}]}>{tab.label}</Text>
+            <Text style={[styles.tabLabel, {color: color}]}>{tab.label}</Text>
           </Touchable>
         );
       })}

@@ -29,4 +29,5 @@ export enum COLORS {
   BLUE_800 = '#000F84',
   BLUE_900 = '#000C65',
   RED = '#F80000',
+  GREEN_500 = '#4CAF50',
 }

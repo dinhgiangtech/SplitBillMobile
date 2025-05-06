@@ -1,138 +1,498 @@
+import { observer } from 'mobx-react';
+import React, { useCallback, useRef, useState, useEffect } from 'react';
+import { StyleSheet, Text, View, KeyboardAvoidingView, Platform, ScrollView, TouchableWithoutFeedback, Keyboard, TouchableOpacity, Alert } from 'react-native';
+import { LoginManager, AccessToken } from 'react-native-fbsdk-next';
+// import auth from '@react-native-firebase/auth';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { requestTrackingPermission } from 'react-native-tracking-transparency';
+import DeviceInfo from 'react-native-device-info';
+import { useTranslation } from 'react-i18next';
+import messaging from '@react-native-firebase/messaging';
+
 import { Configs } from '@/commons/Configs';
 import Languages from '@/commons/Languages';
+import { configGoogleSignIn } from '@/commons/constants';
 import { Button, HeaderBar, MyTextInput } from '@/components';
 import { TextFieldActions } from '@/components/elements/textfield/types';
 import { COLORS } from '@/theme';
+import IconFB from '@/assets/icons/ic_facebook.svg';
+import IconGG from '@/assets/icons/ic_google.svg';
+import Logo from '@/assets/icons/logo.svg';
+import Navigator from '@/routers/Navigator';
+import ScreenNames from '@/commons/ScreenNames';
+import { useAppStore } from '@/hooks/use-app-store';
+import SessionManager from '@/managers/SessionManager';
+import ToastUtils from '@/utils/ToastUtils';
+import { useLanguage } from '@/i18n/LanguageProvider';
+import { UserInfoModel } from '@/models/user-model';
 import FormValidate from '@/utils/FormValidate';
-import { observer } from 'mobx-react';
-import React, { useCallback, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+// import { showErrorAlert } from '@/utils/AlertUtils';
 
-const Login = observer(({route}: any) => {
-  const [phone, setPhone] = useState<any>('');
-  const [pass, setPass] = useState<any>('');
-  const [email, setEmail] = useState<any>('');
-  const refEmail = useRef<TextFieldActions>(null);
-  const refPass = useRef<TextFieldActions>(null);
-  const refPhone = useRef<TextFieldActions>(null);
+const LoginScreen = observer(() => {
+    const [email, setEmail] = useState('test@gmail.com');
+    const [pass, setPass] = useState('123456789');
+    const [isLoading, setIsLoading] = useState(false);
+    const refEmail = useRef<TextFieldActions>(null);
+    const refPass = useRef<TextFieldActions>(null);
+    const appStore = useAppStore();
+    const { t } = useTranslation();
+    const { currentLanguage, changeLanguage } = useLanguage();
 
-  const onChangeText = useCallback((value: string, tag?: string) => {
-    console.log(tag);
-    switch (tag) {
-      case Languages.register.enterPhoneNumber:
-        setPhone(value);
-        break;
-      case Languages.register.enterPassword:
-        console.log(value);
-        setPass(value);
-        break;
-      case Languages.register.enterEmail:
-        setEmail(value);
-        break;
-      default:
-        break;
-    }
-  }, []);
+    // Cấu hình Google Sign In
+    useEffect(() => {
+        GoogleSignin.configure(configGoogleSignIn);
+    }, []);
 
-  const onLoginPhone = useCallback(async () => {
-    const errMsgPhone = FormValidate.passConFirmPhone(phone);
-    const errMsgPwd = FormValidate.passValidate(pass);
-    const errMsgEmail = FormValidate.emailValidate(email);
+    const toggleLanguage = useCallback(() => {
+        const newLang = currentLanguage === 'vi' ? 'en' : 'vi';
+        changeLanguage(newLang);
+    }, [currentLanguage, changeLanguage]);
 
-    refPhone.current?.setErrorMsg(errMsgPhone);
-    refEmail.current?.setErrorMsg(errMsgEmail);
-    refPass.current?.setErrorMsg(errMsgPwd);
-    if (`${errMsgPwd}${errMsgPhone}${errMsgEmail}`.length === 0) {
-    }
-  }, [phone, email, pass]);
-  
-  return (
-    <View>
-      <HeaderBar title={Languages.register.register} />
-      <View style={{marginTop: 30}}>
-        <View style={styles.wrapInput}>
-          <Text style={styles.label}>{Languages.register.email}</Text>
-          <MyTextInput
-            ref={refEmail}
-            placeHolder={Languages.register.enterEmail}
-            containerInput={{
-              width: '100%',
-              borderBottomWidth: 1,
-              borderBottomColor: COLORS.GRAY_200,
-            }}
-            onChangeText={(text, tags) => onChangeText(text, tags)}
-            value={email}
-            inputStyle={{
-              fontFamily: Configs.FontFamily.semiBold,
-              color: COLORS.GRAY_500,
-              paddingVertical: 12,
-            }}
-            keyboardType="EMAIL"
-          />
-        </View>
-        <View style={styles.wrapInput}>
-          <Text style={styles.label}>{Languages.register.phoneNumber}</Text>
-          <MyTextInput
-            ref={refPhone}
-            placeHolder={Languages.register.enterPhoneNumber}
-            containerInput={{
-              width: '100%',
-              borderBottomWidth: 1,
-              borderBottomColor: COLORS.GRAY_200,
-            }}
-            onChangeText={(text, tags) => onChangeText(text, tags)}
-            value={phone}
-            keyboardType="NUMBER"
-            inputStyle={{
-              fontFamily: Configs.FontFamily.semiBold,
-              color: COLORS.GRAY_500,
-              paddingVertical: 12,
-            }}
-          />
-        </View>
-        <View style={styles.wrapInput}>
-          <Text style={styles.label}>{Languages.register.password}</Text>
-          <MyTextInput
-            ref={refPass}
-            placeHolder={Languages.register.enterPassword}
-            containerInput={{
-              width: '100%',
-              borderBottomWidth: 1,
-              borderBottomColor: COLORS.GRAY_200,
-            }}
-            onChangeText={(text, tags) => onChangeText(text, tags)}
-            isPassword={true}
-            value={pass}
-            inputStyle={{
-              fontFamily: Configs.FontFamily.semiBold,
-              color: COLORS.GRAY_500,
-              paddingVertical: 12,
-            }}
-          />
-        </View>
-        <Button
-          buttonStyle="BLUE"
-          onPress={onLoginPhone}
-          style={{marginHorizontal: 16, marginTop: 48}}
-          label={Languages.register.continue}
-        />
-      </View>
-    </View>
-  );
+    const onChangeText = useCallback((value: string, tag?: string) => {
+        switch (tag) {
+            case Languages.register.enterEmail:
+                setEmail(value);
+                break;
+            case Languages.register.enterPassword:
+                setPass(value);
+                break;
+            default:
+                break;
+        }
+    }, []);
+
+    const onLogin = useCallback(async () => {
+        // Xác thực input
+        const emailError = FormValidate.emailValidate(email, t('validation.invalidEmail'));
+        if (emailError) {
+            refEmail.current?.setErrorMsg(emailError);
+            return;
+        }
+        if (!pass) {
+            refPass.current?.setErrorMsg(t('validation.passwordRequired'));
+            return;
+        }
+
+        try {
+            setIsLoading(true);
+            
+            // Lấy deviceId nếu cần
+            let deviceId = '';
+            try {
+                deviceId = await DeviceInfo.getUniqueId();
+            } catch (error) {
+                deviceId = 'unknown';
+            }
+            
+            // Gọi API đăng nhập
+            const response = await appStore.apiServices.auth.login(
+                email,
+                pass,
+                deviceId,
+                '' // fcmToken
+            );
+            
+            setIsLoading(false);
+            // console.log("response",response)
+            // Kiểm tra response từ API
+            if (response && response.errorCode === 0) {
+                // Lưu thông tin đăng nhập vào SessionManager
+                if (response.data) {
+                    ToastUtils.showSuccessToast(t('auth.loginSuccess'));
+                    // Lưu token
+                    await SessionManager.setAccessToken(response.data.token);
+                    
+                    // Lưu thông tin user
+                    SessionManager.setUserInfo({
+                        userId: response.data.userId,
+                        email: response.data.email,
+                        fullName: response.data.fullName,
+                        avatar: response.data.avatar
+                    } as UserInfoModel);
+                    // Chuyển sang Tabs bằng cách set trạng thái đăng nhập
+                    appStore.setIsLoggedIn(true);
+                }
+            } else {
+                // Hiển thị thông báo lỗi
+                // Alert.alert(
+                //     'Đăng nhập thất bại',
+                //     response?.message || 'Vui lòng thử lại sau'
+                // );
+            }
+        } catch (error) {
+            setIsLoading(false);
+            Alert.alert(
+                t('common.error'),
+                t('auth.loginFailedTryAgain')
+            );
+        }
+    }, [email, pass, appStore, t]);
+
+    const onLoginFacebook = useCallback(async () => {
+        const trackingStatus = await requestTrackingPermission();
+
+        if (trackingStatus === 'authorized' || trackingStatus === 'unavailable') {
+            try {
+                const result = await LoginManager.logInWithPermissions(['public_profile', 'email']);
+                // console.log('result',result)
+                if (!result.isCancelled) {
+                    const data = await AccessToken.getCurrentAccessToken();
+                    // console.log('data',data)
+                    if (data) {
+                        setIsLoading(true);
+                        let deviceId = '';
+                        try {
+                            deviceId = await DeviceInfo.getUniqueId();
+                        } catch (err) {
+                            deviceId = 'unknown';
+                        }
+                        // Lấy fcmToken
+                        let fcmToken = '';
+                        try {
+                            await messaging().registerDeviceForRemoteMessages();
+                            fcmToken = await messaging().getToken();
+                        } catch (err) {
+                            fcmToken = '';
+                        }
+                        // console.log("accessToken",data.accessToken.toString())
+                        // console.log("fcmToken",fcmToken)    
+                        // console.log("deviceId",deviceId)    
+                        // Gọi API đăng nhập bằng Facebook
+                        const response = await appStore.apiServices.auth.facebookLogin(
+                            data.accessToken.toString(),
+                            deviceId,
+                            fcmToken
+                        );
+                        // console.log("response",response)
+                        setIsLoading(false);
+                        if (response && response.errorCode === 0) {
+                            ToastUtils.showSuccessToast(t('auth.loginSuccess'));
+                            await SessionManager.setAccessToken(response.data.token);
+                            SessionManager.setUserInfo({
+                                userId: response.data.userId,
+                                email: response.data.email,
+                                fullName: response.data.fullName,
+                                avatar: response.data.avatar
+                            } as UserInfoModel);
+                            appStore.setIsLoggedIn(true);
+                        } else {
+                            Alert.alert(t('common.error'), response?.message || t('auth.loginFailedTryAgain'));
+                        }
+                    }
+                }
+            } catch (error) {
+                setIsLoading(false);
+                Alert.alert(t('common.error'), t('auth.facebookLoginFailed'));
+            }
+        } else {
+            Alert.alert(t('common.notification'), t('permission.trackingDenied'));
+        }
+    }, [appStore, t]);
+
+    const onLoginGoogle = useCallback(async () => {
+        try {
+            await GoogleSignin.hasPlayServices();
+            const userInfo = await GoogleSignin.signIn();
+            console.log("userInfo",userInfo)
+            if (userInfo && (userInfo as any).idToken) {
+                setIsLoading(true);
+                let deviceId = '';
+                try {
+                    deviceId = await DeviceInfo.getUniqueId();
+                } catch (err) {
+                    deviceId = 'unknown';
+                }
+                // Lấy fcmToken
+                let fcmToken = '';
+                try {
+                    await messaging().registerDeviceForRemoteMessages();
+                    fcmToken = await messaging().getToken();
+                } catch (err) {
+                    fcmToken = '';
+                }
+                
+                // Gọi API đăng nhập bằng Google
+                const response = await appStore.apiServices.auth.googleLogin(
+                    (userInfo as any).idToken,
+                    deviceId,
+                    fcmToken
+                );
+                setIsLoading(false);
+                
+                if (response && response.errorCode === 0) {
+                    ToastUtils.showSuccessToast(t('auth.loginSuccess'));
+                    await SessionManager.setAccessToken(response.data.token);
+                    SessionManager.setUserInfo({
+                        userId: response.data.userId,
+                        email: response.data.email,
+                        fullName: response.data.fullName,
+                        avatar: response.data.avatar
+                    } as UserInfoModel);
+                    appStore.setIsLoggedIn(true);
+                } else {
+                    Alert.alert(t('common.error'), response?.message || t('auth.loginFailedTryAgain'));
+                }
+            }
+        } catch (error) {
+            console.log("error",JSON.stringify(error))
+            setIsLoading(false);
+            Alert.alert(t('common.error'), t('auth.googleLoginFailed'));
+        }
+    }, [appStore, t]);
+
+    const onNavigateRegister = useCallback(() => {
+        Navigator.pushScreen(ScreenNames.register);
+    }, []);
+
+    return (
+        <KeyboardAvoidingView
+            style={styles.flex1}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+        >
+            <TouchableOpacity 
+                style={styles.languageSwitcher}
+                onPress={toggleLanguage}
+                activeOpacity={0.7}
+            >
+                <View style={styles.languageIconContainer}>
+                    <Text style={styles.languageCode}>{currentLanguage.toUpperCase()}</Text>
+                </View>
+                <Text style={styles.languageText}>
+                    {currentLanguage === 'vi' ? 'English' : 'Tiếng Việt'}
+                </Text>
+            </TouchableOpacity>
+            
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <ScrollView
+                    contentContainerStyle={styles.scrollContent}
+                    keyboardShouldPersistTaps="handled"
+                >
+                    <View style={styles.centerContainer}>
+                        <Logo width={180} height={60} style={styles.logo} />
+                        <View style={styles.formBlock}>
+                            <View style={styles.wrapInput}>
+                                <Text style={styles.label}>{t('auth.email')}</Text>
+                                <MyTextInput
+                                    ref={refEmail}
+                                    placeHolder={t('register.enterEmail')}
+                                    containerInput={{
+                                        width: '100%',
+                                        borderBottomWidth: 1,
+                                        borderBottomColor: COLORS.GRAY_200
+                                    }}
+                                    onChangeText={(text, tags) => onChangeText(text, tags)}
+                                    value={email}
+                                    inputStyle={styles.inputStyle}
+                                    keyboardType="EMAIL"
+                                />
+                            </View>
+                            <View style={styles.wrapInput}>
+                                <Text style={styles.label}>{t('auth.password')}</Text>
+                                <MyTextInput
+                                    ref={refPass}
+                                    placeHolder={t('register.enterPassword')}
+                                    containerInput={{
+                                        width: '100%',
+                                        borderBottomWidth: 1,
+                                        borderBottomColor: COLORS.GRAY_200
+                                    }}
+                                    onChangeText={(text, tags) => onChangeText(text, tags)}
+                                    isPassword={true}
+                                    value={pass}
+                                    inputStyle={styles.inputStyle}
+                                />
+                            </View>
+                            <Button
+                                buttonStyle="BLUE"
+                                onPress={onLogin}
+                                style={styles.btnContinue}
+                                label={t('auth.login')}
+                                isLoading={isLoading}
+                            />
+                            <View style={styles.registerRow}>
+                                <Text style={styles.registerText}>{t('auth.noAccount')}</Text>
+                                <Text style={styles.registerLink} onPress={onNavigateRegister}> {t('auth.register')}</Text>
+                            </View>
+                            <View style={styles.socialContainer}>
+                                <Text style={styles.socialLabel}>{t('auth.loginWith')}</Text>
+                                <View style={styles.socialRow}>
+                                    <TouchableOpacity
+                                        style={[styles.socialCircleBtn, styles.facebookCircle]}
+                                        activeOpacity={0.7}
+                                        onPress={onLoginFacebook}
+                                    >
+                                        <IconFB width={28} height={28} />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={[styles.socialCircleBtn, styles.googleCircle]}
+                                        activeOpacity={0.7}
+                                        onPress={onLoginGoogle}
+                                    >
+                                        <IconGG width={28} height={28} />
+                                    </TouchableOpacity>
+                                </View>
+                            </View>
+                        </View>
+                    </View>
+                </ScrollView>
+            </TouchableWithoutFeedback>
+        </KeyboardAvoidingView>
+    );
 });
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  wrapInput: {
-    paddingHorizontal: 16,
-    marginTop: 32,
-  },
-  label: {
-    color: COLORS.GRAY_500,
-    fontFamily: Configs.FontFamily.semiBold,
-    fontSize: Configs.FontSize.size14,
-  },
+    container: {
+        flex: 1
+    },
+    flex1: {
+        flex: 1
+    },
+    flexGrow1: {
+        flexGrow: 1
+    },
+    scrollContent: {
+        flexGrow: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: COLORS.WHITE,
+        paddingTop: 60 // Add padding for the language switcher
+    },
+    centerContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%'
+    },
+    logo: {
+        marginBottom: 32
+    },
+    formBlock: {
+        width: '90%',
+        maxWidth: 360,
+        alignItems: 'center',
+        backgroundColor: COLORS.WHITE,
+        borderRadius: 16,
+        paddingVertical: 24,
+        paddingHorizontal: 0
+    },
+    wrapInput: {
+        width: '100%',
+        paddingHorizontal: 0,
+        marginTop: 32
+    },
+    label: {
+        color: COLORS.GRAY_500,
+        fontFamily: Configs.FontFamily.semiBold,
+        fontSize: Configs.FontSize.size14
+    },
+    inputStyle: {
+        fontFamily: Configs.FontFamily.semiBold,
+        color: COLORS.GRAY_500,
+        paddingVertical: 18,
+        fontSize: Configs.FontSize.size16,
+        paddingHorizontal: 12
+    },
+    btnContinue: {
+        marginTop: 40,
+        width: '100%'
+    },
+    registerRow: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 20
+    },
+    registerText: {
+        color: COLORS.GRAY_500,
+        fontSize: 14
+    },
+    registerLink: {
+        color: COLORS.BLUE_500,
+        fontWeight: 'bold',
+        fontSize: 14
+    },
+    socialContainer: {
+        marginTop: 32,
+        alignItems: 'center',
+        width: '100%'
+    },
+    socialLabel: {
+        color: COLORS.GRAY_500,
+        fontSize: 15,
+        marginBottom: 16
+    },
+    socialRow: {
+        flexDirection: 'row',
+        gap: 24,
+        justifyContent: 'center',
+        width: '100%'
+    },
+    socialCircleBtn: {
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginHorizontal: 8,
+        backgroundColor: COLORS.WHITE,
+        borderWidth: 1,
+        borderColor: COLORS.GRAY_200,
+        shadowColor: COLORS.BLACK,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.12,
+        shadowRadius: 4,
+        elevation: 3
+    },
+    facebookCircle: {
+        // backgroundColor: '#1877F3',
+        backgroundColor: COLORS.WHITE,
+        borderWidth: 1,
+        borderColor: COLORS.GRAY_200
+    },
+    googleCircle: {
+        backgroundColor: COLORS.WHITE,
+        borderWidth: 1,
+        borderColor: COLORS.GRAY_200
+    },
+    languageSwitcher: {
+        position: 'absolute',
+        top: 40,
+        right: 20,
+        flexDirection: 'row',
+        backgroundColor: COLORS.WHITE,
+        alignItems: 'center',
+        paddingVertical: 6,
+        paddingHorizontal: 12,
+        borderRadius: 20,
+        zIndex: 100,
+        shadowColor: COLORS.BLACK,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+        elevation: 2,
+        borderWidth: 1,
+        borderColor: COLORS.GRAY_200
+    },
+    languageIconContainer: {
+        width: 24,
+        height: 24,
+        borderRadius: 12,
+        backgroundColor: COLORS.BLUE_500,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginRight: 8
+    },
+    languageCode: {
+        color: COLORS.WHITE,
+        fontSize: 10,
+        fontWeight: 'bold'
+    },
+    languageText: {
+        color: COLORS.GRAY_800,
+        fontFamily: Configs.FontFamily.semiBold,
+        fontSize: Configs.FontSize.size14
+    }
 });
 
-export default Login;
+export default LoginScreen;
