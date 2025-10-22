@@ -1,100 +1,95 @@
 // import messaging from '@react-native-firebase/messaging';
-import { Linking, Platform, Share } from 'react-native';
+import {Linking, Platform, Share} from 'react-native';
 // import { AppInstalledChecker } from 'react-native-check-app-install';
 // import AndroidOpenSettings from 'react-native-android-open-settings';
 
 import Validate from './Validate';
 
 function formatFloatNumber(num: string, decimal?: number) {
-    return Number(num || 0)
-        .toFixed(decimal || 0)
-        .replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+  return Number(num || 0)
+    .toFixed(decimal || 0)
+    .replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
 }
 
 function formatTextToNumber(textNumber: string) {
-    const num = (`${textNumber}`).replace(/[^0-9]/g, '');
-    return num;
+  const num = `${textNumber}`.replace(/[^0-9]/g, '');
+  return num;
 }
 
 function callNumber(phone: string) {
-    const phoneNumber = `tel:${phone}`;
-    Linking.canOpenURL(phoneNumber).then((supported) => {
-        if (supported) {
-            Linking.openURL(phoneNumber);
-        } else {
-            console.log('Don\'t know how to go');
-        }
-    }).catch((err) => console.error('An error occurred', err));
-};
+  const phoneNumber = `tel:${phone}`;
+  Linking.canOpenURL(phoneNumber)
+    .then(supported => {
+      if (supported) {
+        Linking.openURL(phoneNumber);
+      } else {
+        console.log("Don't know how to go");
+      }
+    })
+    .catch(err => console.error('An error occurred', err));
+}
 
 function share(text: string) {
-    if (Validate.isStringEmpty(text)) {
-        return;
-    }
-    try {
-        Share.share({
-            message: text
-        });
-    } catch (error) {
-        console.log(error);
-    }
+  if (Validate.isStringEmpty(text)) {
+    return;
+  }
+  try {
+    Share.share({
+      message: text,
+    });
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 function openURL(url: string) {
-    if (Platform.OS === 'ios') {
-        Linking.canOpenURL(url)
-            .then((supported) => {
-                if (!supported) {
-                    console.error(`Unsupported url: ${url}`);
-                } else {
-                    Linking.openURL(url);
-                }
-            })
-            .catch((err) => {
-                console.error('An error occurred', err);
-            });
-    }
-    else {
-        Linking.openURL(url);
-    }
-};
+  if (Platform.OS === 'ios') {
+    Linking.canOpenURL(url)
+      .then(supported => {
+        if (!supported) {
+          console.error(`Unsupported url: ${url}`);
+        } else {
+          Linking.openURL(url);
+        }
+      })
+      .catch(err => {
+        console.error('An error occurred', err);
+      });
+  } else {
+    Linking.openURL(url);
+  }
+}
 
 function capitalizeFirstLetter(text: string) {
-    return text.charAt(0).toUpperCase() + text.slice(1);
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function isInvalidMoney(number?: number) {
-    if (Number.isNaN(number) || Number(number) < 0) {
-        return true;
-    }
-    return false;
+  if (Number.isNaN(number) || Number(number) < 0) {
+    return true;
+  }
+  return false;
 }
 
 function formatMoney(number: string | number | undefined) {
-    if (!number) {
-        return '0 đ';
-    }
-    return (
-        `${Math.ceil(Number(number))
-            .toString()
-            .replace(/\B(?=(\d{3})+(?!\d))/g, '.')} đ`
-    );
+  if (!number) {
+    return '0 đ';
+  }
+  return `${Math.ceil(Number(number))
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '.')} đ`;
 }
 
 function formatLoanMoney(number: string) {
-    if (!number) {
-        return '';
-    }
-    return (
-        `${parseInt(number.replace(/\./g, ''), 10)
-            .toString()
-            .replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`
-    );
+  if (!number) {
+    return '';
+  }
+  return `${parseInt(number.replace(/\./g, ''), 10)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 }
 function getFileNameByPath(file: any) {
-    return (
-        `${Math.floor(Math.random() * Math.floor(999999999))}.jpg`
-    );
+  return `${Math.floor(Math.random() * Math.floor(999999999))}.jpg`;
 }
 // function openSetting() {
 //     const app = 'app-settings:';
@@ -205,15 +200,75 @@ function getFileNameByPath(file: any) {
 //     });
 // }
 
+function formatNumber(number: number): string {
+  // Convert number to string and split by decimal point
+  const parts = number.toString().split('.');
+
+  // Format the integer part with commas
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  return parts.join('.');
+}
+
+function formatAmountByCurrency(value: number | string, currencyType: string) {
+  // Convert number to string if input is number
+  const text = typeof value === 'number' ? value.toString() : value;
+
+  // Chấp nhận số và dấu chấm thập phân
+  const numericValue = text.replace(/[^0-9.]/g, '');
+  if (!numericValue) return '';
+
+  const number = Number(numericValue);
+  if (isNaN(number)) return '';
+
+  switch (currencyType) {
+    case 'VND':
+    case 'JPY':
+      // Không có phần thập phân, format hàng nghìn
+      return formatNumber(Math.round(number));
+    case 'USD':
+    case 'EUR':
+    case 'GBP':
+      // Luôn có 2 số thập phân
+      return formatNumber(Number(number.toFixed(2)));
+    default:
+      // Mặc định 2 số thập phân
+      return formatNumber(Number(number.toFixed(2)));
+  }
+}
+
+function getCurrencySymbol(currencyType: string) {
+  return currencyType === 'VND' ? '₫' : currencyType;
+}
+
+function roundByCurrency(amount: number, currencyType: string) {
+  console.log('amount', amount);
+  switch (currencyType) {
+    case 'VND':
+      // Làm tròn lên với VND
+      return Math.ceil(amount);
+    case 'USD':
+    case 'EUR':
+    case 'GBP':
+      // Giữ 2 số thập phân với các loại tiền tệ khác
+      return Math.round(amount * 100) / 100;
+    default:
+      // Mặc định giữ 2 số thập phân
+      return Math.round(amount * 100) / 100;
+  }
+}
 export default {
-    callNumber,
-    share,
-    openURL,
-    formatFloatNumber,
-    formatTextToNumber,
-    capitalizeFirstLetter,
-    formatMoney,
-    getFileNameByPath,
-    formatLoanMoney,
-    isInvalidMoney,
+  callNumber,
+  share,
+  openURL,
+  formatFloatNumber,
+  formatTextToNumber,
+  capitalizeFirstLetter,
+  formatMoney,
+  getFileNameByPath,
+  formatLoanMoney,
+  isInvalidMoney,
+  formatAmountByCurrency,
+  getCurrencySymbol,
+  roundByCurrency,
 };

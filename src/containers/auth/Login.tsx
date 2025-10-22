@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react';
 import React, { useCallback, useRef, useState, useEffect } from 'react';
-import { StyleSheet, Text, View, KeyboardAvoidingView, Platform, ScrollView, TouchableWithoutFeedback, Keyboard, TouchableOpacity, Alert } from 'react-native';
+import { StyleSheet, Text, View, KeyboardAvoidingView, Platform, ScrollView, TouchableWithoutFeedback, Keyboard, TouchableOpacity, Alert , StatusBar } from 'react-native';
 import { LoginManager, AccessToken } from 'react-native-fbsdk-next';
 // import auth from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
@@ -8,7 +8,9 @@ import { requestTrackingPermission } from 'react-native-tracking-transparency';
 import DeviceInfo from 'react-native-device-info';
 import { useTranslation } from 'react-i18next';
 import messaging from '@react-native-firebase/messaging';
+import { appleAuth } from '@invertase/react-native-apple-authentication';
 
+import AppleIcon from '@/assets/icons/ic_apple.svg';
 import { Configs } from '@/commons/Configs';
 import Languages from '@/commons/Languages';
 import { configGoogleSignIn } from '@/commons/constants';
@@ -39,9 +41,9 @@ const LoginScreen = observer(() => {
     const { currentLanguage, changeLanguage } = useLanguage();
 
     // Cấu hình Google Sign In
-    useEffect(() => {
-        GoogleSignin.configure(configGoogleSignIn);
-    }, []);
+    // useEffect(() => {
+    //     GoogleSignin.configure(configGoogleSignIn);
+    // }, []);
 
     const toggleLanguage = useCallback(() => {
         const newLang = currentLanguage === 'vi' ? 'en' : 'vi';
@@ -93,7 +95,7 @@ const LoginScreen = observer(() => {
             );
             
             setIsLoading(false);
-            // console.log("response",response)
+            // console.log('response',response)
             // Kiểm tra response từ API
             if (response && response.errorCode === 0) {
                 // Lưu thông tin đăng nhập vào SessionManager
@@ -107,7 +109,8 @@ const LoginScreen = observer(() => {
                         userId: response.data.userId,
                         email: response.data.email,
                         fullName: response.data.fullName,
-                        avatar: response.data.avatar
+                        avatar: response.data.avatar,
+                        phoneNumber:response.data?.phoneNumber
                     } as UserInfoModel);
                     // Chuyển sang Tabs bằng cách set trạng thái đăng nhập
                     appStore.setIsLoggedIn(true);
@@ -127,9 +130,12 @@ const LoginScreen = observer(() => {
             );
         }
     }, [email, pass, appStore, t]);
+    
 
     const onLoginFacebook = useCallback(async () => {
         const trackingStatus = await requestTrackingPermission();
+        LoginManager.logOut();
+
 
         if (trackingStatus === 'authorized' || trackingStatus === 'unavailable') {
             try {
@@ -172,7 +178,8 @@ const LoginScreen = observer(() => {
                                 userId: response.data.userId,
                                 email: response.data.email,
                                 fullName: response.data.fullName,
-                                avatar: response.data.avatar
+                                avatar: response.data.avatar,
+                                phoneNumber:response.data.phoneNumber
                             } as UserInfoModel);
                             appStore.setIsLoggedIn(true);
                         } else {
@@ -181,8 +188,8 @@ const LoginScreen = observer(() => {
                     }
                 }
             } catch (error) {
+                console.log('error',JSON.stringify(error))
                 setIsLoading(false);
-                Alert.alert(t('common.error'), t('auth.facebookLoginFailed'));
             }
         } else {
             Alert.alert(t('common.notification'), t('permission.trackingDenied'));
@@ -193,8 +200,8 @@ const LoginScreen = observer(() => {
         try {
             await GoogleSignin.hasPlayServices();
             const userInfo = await GoogleSignin.signIn();
-            console.log("userInfo",userInfo)
-            if (userInfo && (userInfo as any).idToken) {
+            console.log('userInfo',userInfo?.data?.idToken)
+            if (userInfo && (userInfo as any).data?.idToken) {
                 setIsLoading(true);
                 let deviceId = '';
                 try {
@@ -210,10 +217,11 @@ const LoginScreen = observer(() => {
                 } catch (err) {
                     fcmToken = '';
                 }
+                // console.log("fcmToken",fcmToken)
                 
                 // Gọi API đăng nhập bằng Google
                 const response = await appStore.apiServices.auth.googleLogin(
-                    (userInfo as any).idToken,
+                    (userInfo as any).data?.idToken,
                     deviceId,
                     fcmToken
                 );
@@ -226,17 +234,118 @@ const LoginScreen = observer(() => {
                         userId: response.data.userId,
                         email: response.data.email,
                         fullName: response.data.fullName,
-                        avatar: response.data.avatar
+                        avatar: response.data.avatar,
+                        phoneNumber:response.data.phoneNumber
                     } as UserInfoModel);
                     appStore.setIsLoggedIn(true);
                 } else {
-                    Alert.alert(t('common.error'), response?.message || t('auth.loginFailedTryAgain'));
+                    ToastUtils.showErrorToast(response?.message || t('auth.loginFailedTryAgain'));
+                    // Alert.alert(t('common.error'), response?.message || t('auth.loginFailedTryAgain'));
                 }
             }
         } catch (error) {
-            console.log("error",JSON.stringify(error))
+            console.log('error',JSON.stringify(error))
             setIsLoading(false);
             Alert.alert(t('common.error'), t('auth.googleLoginFailed'));
+        }
+    }, [appStore, t]);
+
+    const onLoginApple = useCallback(async () => {
+        try {
+            setIsLoading(true);
+            console.log('Bắt đầu Apple Sign In');
+            
+            // Bước 1: Thực hiện Apple Sign In
+            let appleAuthRequestResponse;
+            try {
+                appleAuthRequestResponse = await appleAuth.performRequest({
+                    requestedOperation: appleAuth.Operation.LOGIN,
+                    requestedScopes: [appleAuth.Scope.EMAIL, appleAuth.Scope.FULL_NAME]
+                });
+                console.log('Apple Sign In response:', JSON.stringify(appleAuthRequestResponse, null, 2));
+            } catch (appleAuthError) {
+                console.log('Lỗi khi thực hiện Apple Sign In:', JSON.stringify(appleAuthError, null, 2));
+                throw new Error('Apple authentication failed');
+            }
+            
+            // Kiểm tra có identity token không
+            if (!appleAuthRequestResponse.identityToken) {
+                console.log('Không nhận được identity token từ Apple');
+                throw new Error('No identity token received from Apple');
+            }
+            
+            // Bước 2: Lấy thông tin thiết bị
+            let deviceId = '';
+            try {
+                deviceId = await DeviceInfo.getUniqueId();
+                console.log('Device ID:', deviceId);
+            } catch (deviceErr) {
+                console.log('Lỗi khi lấy Device ID:', JSON.stringify(deviceErr));
+                deviceId = 'unknown';
+            }
+            
+            // Bước 3: Lấy FCM token
+            let fcmToken = '';
+            try {
+                await messaging().registerDeviceForRemoteMessages();
+                fcmToken = await messaging().getToken();
+                console.log('FCM Token:', fcmToken);
+            } catch (fcmErr) {
+                console.log('Lỗi khi lấy FCM token:', JSON.stringify(fcmErr));
+                fcmToken = '';
+            }
+            
+            // Bước 4: Chuẩn bị thông tin đăng nhập
+            const platform = Platform.OS;
+            const appVersion = DeviceInfo.getVersion();
+            console.log('Platform:', platform, 'App version:', appVersion);
+            
+            // Lấy full name từ Apple nếu có (chỉ trả về ở lần đăng nhập đầu tiên)
+            const fullName = appleAuthRequestResponse.fullName?.givenName && appleAuthRequestResponse.fullName?.familyName
+                ? `${appleAuthRequestResponse.fullName?.givenName} ${appleAuthRequestResponse.fullName?.familyName}`
+                : undefined;
+            console.log('Full name từ Apple:', fullName || 'Không có');
+                
+            try {
+                // Bước 5: Gọi API đăng nhập Apple
+                console.log('Gọi API appleLogin với token:', appleAuthRequestResponse.identityToken.substring(0, 20) + '...');
+                const response = await appStore.apiServices.auth.appleLogin(
+                    appleAuthRequestResponse.identityToken,
+                    fullName,
+                    deviceId,
+                    fcmToken,
+                    platform,
+                    appVersion
+                );
+                
+                console.log('API response:', JSON.stringify(response, null, 2));
+                
+                setIsLoading(false);
+                
+                if (response && response.errorCode === 0) {
+                    console.log('Đăng nhập thành công, data:', JSON.stringify(response.data, null, 2));
+                    ToastUtils.showSuccessToast(t('auth.loginSuccess'));
+                    await SessionManager.setAccessToken(response.data.token);
+                    SessionManager.setUserInfo({
+                        userId: response.data.userId,
+                        email: response.data.email,
+                        fullName: response.data.fullName,
+                        avatar: response.data.avatar,
+                        phoneNumber:response.data.phoneNumber
+                    } as UserInfoModel);
+                    appStore.setIsLoggedIn(true);
+                } else {
+                    console.log('Lỗi từ server:', response?.message, 'Error code:', response?.errorCode);
+                    ToastUtils.showErrorToast(response?.message || t('auth.loginFailedTryAgain'));
+                }
+            } catch (apiError) {
+                console.log('Lỗi khi gọi API appleLogin:', JSON.stringify(apiError, null, 2));
+                throw apiError;
+            }
+        } catch (error) {
+            console.log('Lỗi tổng thể trong quá trình Apple login:', typeof error, JSON.stringify(error));
+            setIsLoading(false);
+            ToastUtils.showErrorToast(t('auth.appleLoginFailed'));
         }
     }, [appStore, t]);
 
@@ -250,6 +359,7 @@ const LoginScreen = observer(() => {
             behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
         >
+            <StatusBar backgroundColor={COLORS.WHITE} barStyle="dark-content" />
             <TouchableOpacity 
                 style={styles.languageSwitcher}
                 onPress={toggleLanguage}
@@ -331,6 +441,13 @@ const LoginScreen = observer(() => {
                                     >
                                         <IconGG width={28} height={28} />
                                     </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={[styles.socialCircleBtn, styles.appleCircle]}
+                                        activeOpacity={0.7}
+                                        onPress={onLoginApple}
+                                    >
+                                        <AppleIcon width={28} height={28} />
+                                    </TouchableOpacity>
                                 </View>
                             </View>
                         </View>
@@ -389,9 +506,9 @@ const styles = StyleSheet.create({
     inputStyle: {
         fontFamily: Configs.FontFamily.semiBold,
         color: COLORS.GRAY_500,
-        paddingVertical: 18,
-        fontSize: Configs.FontSize.size16,
-        paddingHorizontal: 12
+        // paddingVertical: 18,
+        fontSize: Configs.FontSize.size16
+        // paddingHorizontal: 12
     },
     btnContinue: {
         marginTop: 40,
@@ -451,6 +568,11 @@ const styles = StyleSheet.create({
         borderColor: COLORS.GRAY_200
     },
     googleCircle: {
+        backgroundColor: COLORS.WHITE,
+        borderWidth: 1,
+        borderColor: COLORS.GRAY_200
+    },
+    appleCircle: {
         backgroundColor: COLORS.WHITE,
         borderWidth: 1,
         borderColor: COLORS.GRAY_200

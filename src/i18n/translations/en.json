@@ -1,22 +1,43 @@
 {
     "common": {
+        "appName": "Splitty",
         "cancel": "Cancel",
         "confirm": "Confirm",
-        "save": "Save",
         "delete": "Delete",
-        "edit": "Edit",
-        "close": "Close",
+        "save": "Save",
+        "ok": "OK",
+        "yes": "Yes",
+        "no": "No",
         "loading": "Loading...",
         "success": "Success",
         "error": "Error",
-        "search": "Search",
-        "back": "Back",
+        "warning": "Warning",
+        "info": "Information",
+        "retry": "Retry",
         "next": "Next",
-        "yes": "Yes",
-        "no": "No"
+        "back": "Back",
+        "close": "Close",
+        "edit": "Edit",
+        "update": "Update",
+        "add": "Add",
+        "done": "Done",
+        "search": "Search",
+        "filter": "Filter",
+        "sort": "Sort",
+        "copied": "Copied to clipboard",
+        "seeMore": "See more",
+        "required": "Required",
+        "selectImageSource": "Select Image Source",
+        "selectFromMembers": "Select from members",
+        "selectImage": "Select Image",
+        "takePhoto": "Take Photo",
+        "chooseFromLibrary": "Choose from Library",
+        "currency": "{{amount}} USD",
+        "noResults": "No results found",
+        "results": "results"
     },
     "tabs": {
-        "home": "Home",
+        "home": "Friends",
         "group": "Groups",
         "notify": "Activity",
         "account": "Account",
@@ -25,6 +46,41 @@
     },
     "noInternet": {
         "desNoInternet": "Connection interrupted, please try again!"
+    },
+    "permission": {
+        "contacts": {
+            "title": "Contact Permission",
+            "message": "We need access to your contacts to find friends in your contacts",
+            "allow": "Allow",
+            "deny": "Deny",
+            "denied": "Permission to access contacts was denied",
+            "error": "Error accessing contacts",
+            "openSettings": "Please enable contacts access in Settings to find friends in your contacts",
+            "cancel": "Cancel",
+            "settings": "Open Settings"
+        },
+        "camera": {
+            "title": "Camera Permission",
+            "message": "We need access to your camera to take photos",
+            "allow": "Allow",
+            "deny": "Deny",
+            "denied": "Permission to access camera was denied",
+            "error": "Error accessing camera",
+            "openSettings": "Please enable camera access in Settings to take photos",
+            "cancel": "Cancel",
+            "settings": "Open Settings"
+        },
+        "photos": {
+            "title": "Photos Permission",
+            "message": "We need access to your photos to select images",
+            "allow": "Allow",
+            "deny": "Deny",
+            "denied": "Permission to access photos was denied",
+            "error": "Error accessing photos",
+            "openSettings": "Please enable photos access in Settings to select images",
+            "cancel": "Cancel",
+            "settings": "Open Settings"
+        }
     },
     "onboard": {
         "register": "Register",
@@ -42,6 +98,7 @@
         "continue": "Continue",
         "phoneNumber": "Phone number",
         "enterPhoneNumber": "Enter phone number",
+        "invalidPhoneNumber": "Invalid phone number format",
         "confirmPassword": "Confirm password",
         "enterConfirmPassword": "Re-enter password",
         "passwordNotMatch": "Passwords do not match",
@@ -49,24 +106,31 @@
         "enterFullName": "Enter full name",
         "takePhoto": "Take photo",
         "chooseFromLibrary": "Choose from library",
-        "success": "Registration successful"
+        "success": "Registration successful",
+        "failed": "Registration failed"
     },
     "auth": {
         "login": "Login",
         "register": "Register",
-        "forgotPassword": "Forgot password?",
+        "forgotPassword": "Forgot Password",
+        "resetPassword": "Reset Password",
         "email": "Email",
         "password": "Password",
-        "confirmPassword": "Confirm password",
-        "fullName": "Full name",
-        "phoneNumber": "Phone number",
+        "confirmPassword": "Confirm Password",
+        "fullName": "Full Name",
+        "phoneNumber": "Phone Number",
         "loginSuccess": "Login successful",
         "registerSuccess": "Registration successful",
-        "logout": "Logout",
-        "loginWith": "Or login with",
+        "loginFailedTryAgain": "Login failed. Please try again.",
+        "googleLoginFailed": "Google login failed. Please try again.",
+        "facebookLoginFailed": "Facebook login failed. Please try again.",
+        "appleLoginFailed": "Apple login failed. Please try again.",
+        "logoutSuccess": "Logout successful",
+        "logoutFailed": "Logout failed",
+        "createAccount": "Create Account",
+        "haveAccount": "Already have an account?",
         "noAccount": "Don't have an account?",
-        "hasAccount": "Already have an account?",
-        "passwordNotMatch": "Passwords do not match",
+        "loginWith": "Or login with",
         "emptyEmail": "Please enter your email",
         "emptyPassword": "Please enter your password",
         "emptyFullName": "Please enter your full name",
@@ -108,76 +172,226 @@
         "noBill": "You have no outstanding bills",
         "uploading": "Uploading image",
         "payOff": "You have paid all your bills",
-        "errQuery": "Query failed"
+        "errQuery": "Query failed",
+        "alreadyMember": "You are already a member of this group"
     },
     "home": {
         "title": "Home",
         "welcome": "Welcome",
-        "recentActivities": "Recent Activities",
-        "viewAll": "View all",
-        "emptyData": "No data available"
+        "recentActivity": "Recent Activity",
+        "viewAll": "View All",
+        "noActivity": "No recent activity",
+        "startNewGroup": "Start a new group",
+        "startNewGroupDescription": "Create a new group from scratch",
+        "joinExistingGroup": "Join a group",
+        "joinExistingGroupDescription": "Use an invitation link to join a group",
+        "noGroups": "You don't have any groups yet",
+        "noMembers": "You don't have any members yet",
+        "youOwe": "You owe",
+        "youAreOwed": "You are owed",
+        "createdAt": "Created at"
+    },
+    "categories": {
+        "home": "Home",
+        "trip": "Trip",
+        "couple": "Couple",
+        "party": "Party",
+        "company": "Company",
+        "other": "Other"
     },
     "groups": {
         "title": "Groups",
-        "createGroup": "Create group",
+        "create": "Create Group",
+        "join": "Join Group",
+        "noGroups": "You don't have any groups yet",
         "members": "Members",
-        "addMember": "Add member",
-        "groupName": "Group name",
-        "groupDescription": "Group description",
-        "emptyGroups": "You haven't joined any groups yet",
-        "totalExpense": "Total expense",
-        "yourBalance": "Your balance",
-        "youOwe": "You owe",
-        "owesYou": "Owes you"
+        "settings": "Group Settings",
+        "leave": "Leave Group",
+        "delete": "Delete Group",
+        "owner": "Group Owner",
+        "confirmLeave": "Are you sure you want to leave this group?",
+        "confirmDelete": "Are you sure you want to delete this group?",
+        "groupName": "Group Name",
+        "description": "Description",
+        "category": "Category",
+        "currency": "Currency",
+        "createSuccess": "Group created successfully",
+        "updateSuccess": "Group updated successfully",
+        "leaveSuccess": "Left group successfully",
+        "deleteSuccess": "Group deleted successfully"
+    },
+    "joinGroup": {
+        "title": "Join Group",
+        "mainTitle": "Join Group",
+        "description": "Enter link or group code to join",
+        "inputLabel": "Link or group code",
+        "inputPlaceholder": "Example: ABC123",
+        "validCode": "✓ Valid group code",
+        "invalidCode": "⚠ Invalid group code",
+        "joinButton": "Join Group",
+        "checking": "Checking...",
+        "helpText": "You can enter group code (e.g. ABC123)\nor full link from friends",
+        "errors": {
+            "invalidLink": "Invalid link or group code",
+            "groupNotFound": "Group not found. Please check the link or group code.",
+            "joinFailed": "Unable to join group. Please try again.",
+            "networkError": "An error occurred. Please try again.",
+            "alreadyMember": "You are already a member of this group"
+        },
+        "success": {
+            "title": "Success",
+            "message": "You have successfully joined the group!"
+        }
+    },
+    "groupPreview": {
+        "createdBy": "Created by {{name}}",
+        "members": "Members",
+        "totalExpenses": "Total Expenses",
+        "membersTitle": "Members",
+        "moreMembers": "and {{count}} others",
+        "joinGroup": "Join Group",
+        "joining": "Joining..."
     },
     "expenses": {
         "title": "Expenses",
-        "addExpense": "Add expense",
+        "add": "Add Expense",
+        "edit": "Edit Expense",
+        "noExpenses": "No expenses yet",
         "amount": "Amount",
+        "description": "Description",
+        "date": "Date",
         "paidBy": "Paid by",
         "splitEqually": "Split equally",
         "splitUnequally": "Split unequally",
-        "date": "Date",
-        "description": "Description",
-        "category": "Category",
-        "receipt": "Receipt",
-        "addPhoto": "Add photo",
-        "selectCategory": "Select category",
-        "enterAmount": "Enter amount",
-        "categories": {
-            "food": "Food & Drinks",
-            "transport": "Transportation",
-            "shopping": "Shopping",
-            "entertainment": "Entertainment",
-            "bills": "Bills & Utilities",
-            "health": "Health",
-            "travel": "Travel",
-            "other": "Other"
-        }
+        "addSuccess": "Expense added successfully",
+        "updateSuccess": "Expense updated successfully",
+        "deleteSuccess": "Expense deleted successfully",
+        "deleteConfirm": "Are you sure you want to delete this expense?",
+        "selectPayer": "Select payer",
+        "selectMembers": "Select members",
+        "selectImage": "Select image",
+        "takePhoto": "Take photo",
+        "chooseFromLibrary": "Choose from library",
+        "selectImageSource": "Select image source",
+        "splitByPercentage": "Split by percentage",
+        "splitCustom": "Split custom",
+        "splitByShares": "Split by shares",
+        "descriptionRequired": "Description is required",
+        "amountRequired": "Amount is required",
+        "totalAmountMismatch": "Total amount does not match sum of member amounts",
+        "youBorrowed": "You borrowed",
+        "youLent": "You lent",
+        "youPaid": "You paid {{amount}}",
+        "someonePaid": "{{name}} paid {{amount}}",
+        "someone": "Someone",
+        "debtBreakdown": "Debt Breakdown",
+        "paidTotal": "Paid total",
+        "owes": "owes",
+        "expenseDetails": "Expense Details",
+        "totalAmount": "Total Amount",
+        "splitBetween": "Split between",
+        "people": "people",
+        "perPerson": "Per person",
+        "enterValidAmount": "Please enter a valid amount",
+        "settlementFailed": "Settlement failed. Please try again."
+    },
+    "profile": {
+        "title": "Profile",
+        "editProfile": "Edit Profile",
+        "changePassword": "Change Password",
+        "language": "Language",
+        "theme": "Theme",
+        "notifications": "Notifications",
+        "about": "About",
+        "logout": "Logout",
+        "confirmLogout": "Are you sure you want to log out?",
+        "updateSuccess": "Profile updated successfully"
+    },
+    "editProfile": {
+        "title": "Edit Profile",
+        "avatar": "Avatar",
+        "uploading": "Uploading...",
+        "avatarUploadSuccess": "Avatar uploaded successfully",
+        "avatarUploadError": "Failed to upload avatar",
+        "selectAvatar": "Select Avatar",
+        "selectAvatarMessage": "Where would you like to select photo from?",
+        "camera": "Camera",
+        "gallery": "Gallery",
+        "fullName": "Full Name",
+        "fullNamePlaceholder": "Enter full name",
+        "email": "Email",
+        "emailPlaceholder": "Email cannot be edited",
+        "phoneNumber": "Phone Number",
+        "phoneNumberPlaceholder": "Enter phone number",
+        "birthDate": "Date of Birth",
+        "birthDatePlaceholder": "Select date of birth",
+        "selectBirthDate": "Select Date of Birth",
+        "confirmDate": "Confirm",
+        "cancelDate": "Cancel",
+        "gender": "Gender",
+        "selectGender": "Select Gender",
+        "selectGenderMessage": "Please select your gender",
+        "male": "Male",
+        "female": "Female",
+        "other": "Other",
+        "age": "years old",
+        "updateButton": "Update Profile",
+        "updating": "Updating...",
+        "updateSuccess": "Updated successfully",
+        "updateError": "An error occurred",
+        "cancel": "Cancel"
     },
     "settings": {
-        "title": "Settings",
+        "title": "Advanced Settings",
+        "simplifyDebts": "Simplify group debts",
+        "simplifyDebtsDescription": "Automatically combines debts to reduce the total number of repayments between group members.",
+        "defaultSplit": "Default split",
+        "defaultSplitDescription": "New expenses you add to this group will default to this setting, which is personal, not group-wide.",
+        "notifications": "Notifications",
         "language": "Language",
-        "selectLanguage": "Select language",
-        "notification": "Notifications",
-        "darkMode": "Dark mode",
-        "aboutUs": "About us",
-        "privacyPolicy": "Privacy policy",
-        "termsOfService": "Terms of service",
-        "contactUs": "Contact us",
+        "theme": "Theme",
+        "darkMode": "Dark Mode",
+        "currency": "Currency",
+        "about": "About",
+        "help": "Help & Support",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
         "version": "Version",
         "vietnamese": "Vietnamese",
         "english": "English",
-        "logout": "Logout"
+        "logout": "Logout",
+        "loggingOut": "Logging out...",
+        "logoutSuccess": "Logout successful",
+        "logoutFailed": "Logout failed",
+        "connectionError": "Cannot connect to server",
+        "confirmLogout": "Confirm Logout",
+        "confirmLogoutMessage": "Are you sure you want to log out of the application?",
+        "editProfile": "Edit Profile",
+        "aboutUs": "About Us",
+        "contactUs": "Contact Us",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service",
+        "contactDescription": "If you have any questions or need support about {{appName}}, please contact us:",
+        "email": "Email",
+        "phone": "Phone",
+        "supportRequest": "Support Request",
+        "emailTemplate": "Hello,\n\nI need support with the Splitty app.\n\nMy issue:\n[Please describe your issue here]\n\nThank you!",
+        "emailError": "Email Error",
+        "emailErrorMessage": "Cannot open email app. Please check your device settings.",
+        "phoneError": "Call Error",
+        "phoneErrorMessage": "Cannot make phone call. Please check your device settings.",
+        "selectLanguage": "Select Language",
+        "selectLanguageDescription": "Choose the display language for the app"
     },
     "errors": {
         "networkError": "Network error. Please check your connection",
         "serverError": "Server error",
-        "unauthorized": "Session expired",
+        "unauthorized": "Session expired. Please login again",
         "forbidden": "You don't have permission to access",
         "notFound": "Not found",
         "validation": "Invalid data",
         "default": "Something went wrong, please try again later",
+        "sessionExpired": "Your session has expired. Please login again",
         "field": {
             "email": {
                 "invalid": "Invalid email address.",
@@ -247,7 +461,295 @@
             "forbidden": "You do not have permission.",
             "unauthorized": "Unauthorized.",
             "facebookConnect": "Failed to connect to Facebook.",
-            "googleConnect": "Failed to connect to Google."
+            "googleConnect": "Failed to connect to Google.",
+            "appleConnect": "Failed to connect to Apple."
+        }
+    },
+    "createGroup": {
+        "title": "Create New Group",
+        "addPhoto": "Add Photo",
+        "groupName": {
+            "label": "Group Name",
+            "placeholder": "Enter group name",
+            "error": "Group name is required"
+        },
+        "type": {
+            "title": "Group Type",
+            "trip": "Trip",
+            "home": "Home",
+            "couple": "Couple",
+            "party": "Party",
+            "company": "Company",
+            "other": "Other"
+        },
+        "currency": {
+            "title": "Currency Type",
+            "placeholder": "USD"
+        },
+        "category": "Category",
+        "validation": {
+            "groupName": {
+                "required": "Group name is required",
+                "minlength": "Group name must be at least 3 characters",
+                "maxlength": "Group name cannot exceed 100 characters"
+            }
+        }
+    },
+    "groupDetail": {
+        "title": "Group",
+        "tabs": {
+            "expenses": "Expenses",
+            "balances": "Balances",
+            "photos": "Photos",
+            "history": "Payment History"
+        },
+        "myExpenses": "My Expenses",
+        "totalExpenses": "Total Expenses",
+        "addMember": "Add Member",
+        "inviteViaLink": "Invite via Link",
+        "paidBy": "Paid by {name}",
+        "settings": "Settings",
+        "addExpense": "Add Expense",
+        "expenseDate": {
+            "today": "Today",
+            "yesterday": "Yesterday",
+            "dateFormat": "MMM DD, YYYY"
+        },
+        "expense": {
+            "youBorrowed": "you borrowed",
+            "youLent": "you lent"
+        },
+        "history": {
+            "title": "Payment History",
+            "noPaymentHistory": "No payment history"
+        },
+        "totalGroupExpenses": "Total Group Expenses",
+        "youBorrowed": "You borrowed",
+        "youLent": "You lent",
+        "emptyGroupActionsTitle": "Your group doesn't have enough members",
+        "noInviteLink": "No invite link available",
+        "shareMessage": "🎉 Join me in managing expenses for \"{{groupName}}\"!\n\n💰 Split bills easily & transparently\n📊 Track expenses clearly\n🤝 No more money arguments\n\nDownload SplitBill and join now: {{inviteLink}}"
+    },
+    "addMember": {
+        "title": "Add Member",
+        "search": "Search",
+        "add": "Add",
+        "addNewContact": "Add new contact",
+        "addNewText": "Add new contact",
+        "friendsOnSplitwise": "Friends on Splitty",
+        "alreadyInGroup": "Already in group",
+        "addFromFacebook": "Find friends on Facebook",
+        "addFromContacts": "Find friends in contacts",
+        "addContact": "Add new contact",
+        "addedMembers": "Added Members",
+        "addMemberSuccess": "Member added successfully",
+        "submit": "Add Member",
+        "error": {
+            "memberExists": "Member already exists in group"
+        },
+        "success": {
+            "addMember": "Member added successfully"
+        },
+        "searchPlaceholder": "Enter name, email or phone #",
+        "unnamedContact": "Unnamed Contact",
+        "unnamedInitial": "U",
+        "fromContacts": "From your contacts"
+    },
+    "addContact": {
+        "title": "Add a new contact",
+        "name": "Name",
+        "namePlaceholder": "Name",
+        "contact": "Phone number or email address",
+        "contactPlaceholder": "Phone number or email address",
+        "note": "Don't worry, nothing sends just yet",
+        "add": "Add",
+        "cancel": "Cancel",
+        "errors": {
+            "nameRequired": "Name is required",
+            "contactRequired": "Phone number or email is required",
+            "invalidEmail": "Invalid email format",
+            "invalidPhone": "Invalid phone number format"
+        },
+        "success": {
+            "addContact": "Contact added successfully"
+        },
+        "addedMembers": "Added Members"
+    },
+    "balances": {
+        "title": "Balances",
+        "empty": "No balances to show",
+        "remind": "Remind",
+        "markAsPaid": "Mark as Paid",
+        "payPartial": "Pay Partial",
+        "payFull": "Pay Full",
+        "noContactInfo": "No contact info"
+    },
+    "settleDebt": {
+        "title": "Settle Debt",
+        "settle": "Settle",
+        "enterValidAmount": "Please enter a valid amount",
+        "settlementSuccess": "Settlement successful",
+        "settlementFailed": "Settlement failed. Please try again."
+    },
+    "settleDetail": {
+        "title": "Settlement Details",
+        "youPaid": "You paid {{name}}",
+        "paidYou": "{{name}} paid you",
+        "group": "Group",
+        "date": "Settlement Date",
+        "status": "Status",
+        "note": "Note",
+        "status": {
+            "confirmed": "Confirmed",
+            "pending": "Pending",
+            "cancelled": "Cancelled"
+        }
+    },
+    "notification": {
+        "title": "Notifications",
+        "loading": "Loading notifications...",
+        "empty_title": "No notifications",
+        "empty_message": "Notifications about expenses and groups will appear here",
+        "types": {
+            "expense_created": "New Expense",
+            "member_added": "New Group Member",
+            "debt_paid": "Debt Paid",
+            "debt_request": "Payment Request",
+            "debt_reminder": "Debt Reminder"
+        },
+        "expense_created": "added an expense",
+        "member_added": "added you to group",
+        "debt_paid": "paid",
+        "debt_request": "requested you to pay",
+        "debt_reminder": "Reminder: You owe",
+        "with_amount": "with amount",
+        "in_group": "in group",
+        "to_you_in_group": "to you in group",
+        "to": "to"
+    },
+    "legal": {
+        "privacyPolicy": {
+            "title": "Privacy Policy",
+            "lastUpdated": "Last updated: January 15, 2025",
+            "introduction": "Welcome to Splitty! We are committed to protecting your privacy and personal information. This privacy policy explains how we collect, use, and protect your information when using the Splitty expense sharing application.",
+            "dataCollection": {
+                "title": "1. Information We Collect",
+                "personalInfo": {
+                    "title": "Personal Information:",
+                    "content": "• Full name, email, phone number\n• Profile picture (if you provide one)\n• Date of birth and gender\n• Login information (encrypted password)"
+                },
+                "expenseInfo": {
+                    "title": "Expense Information:",
+                    "content": "• Details of group expenses\n• Payment history and expense sharing\n• Information about groups you join\n• Receipt photos (if you upload them)"
+                },
+                "deviceInfo": {
+                    "title": "Device Information:",
+                    "content": "• Device and operating system information\n• IP address and app usage data\n• Device tokens for push notifications"
+                }
+            },
+            "dataUsage": {
+                "title": "2. How We Use Your Information",
+                "content": "We use your information to:\n• Provide and operate Splitty services\n• Manage accounts and authenticate users\n• Calculate and share group expenses\n• Send notifications about group activities and payments\n• Improve user experience\n• Provide customer support when needed\n• Comply with legal requirements"
+            },
+            "dataSharing": {
+                "title": "3. Information Sharing",
+                "content": "We only share your information in the following cases:\n• With members in the same expense group (name, profile picture, related expense information)\n• With trusted service providers (Firebase, cloud storage services)\n• When legally required by competent authorities\n• To protect the rights and safety of Splitty and users\n\nWe DO NOT sell or rent your personal information to third parties."
+            },
+            "dataSecurity": {
+                "title": "4. Data Security",
+                "content": "We apply strict security measures:\n• Data encryption during transmission and storage\n• Multi-layer authentication for accounts\n• Regular security monitoring and auditing\n• Restricted data access for employees\n• Use of secure cloud services (Firebase, AWS)\n\nHowever, no system is 100% secure. We encourage you to use strong passwords and not share login information."
+            },
+            "userRights": {
+                "title": "5. Your Rights",
+                "content": "You have the right to:\n• Access and view your personal information\n• Edit or update personal information\n• Request deletion of account and personal data\n• Opt out of marketing notifications (if any)\n• Request a copy of personal data\n• Complain about personal data processing\n\nTo exercise these rights, please contact us using the information below."
+            },
+            "dataRetention": {
+                "title": "6. Data Retention Period",
+                "content": "We store your information for:\n• Active accounts: Throughout your use of Splitty\n• After account deletion: Maximum 30 days to process remaining transactions\n• Backup data: Maximum 90 days in backup systems\n• Legal data: As required by Vietnamese law\n\nAfter this period, data will be permanently deleted from the system."
+            },
+            "thirdParty": {
+                "title": "7. Third-Party Services",
+                "content": "Splitty uses the following third-party services:\n• Firebase (Google): Authentication, database, push notifications\n• Cloud storage services: Store images and files\n• Analytics services: Improve app performance\n• Payment gateways: Process payment transactions (if any)\n\nThese services have their own privacy policies and we encourage you to read them carefully before use."
+            },
+            "childrenPrivacy": {
+                "title": "8. Children's Privacy",
+                "content": "Splitty is not intended for children under 16 years old. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and know that your child has provided personal information to us, please contact us to delete that information."
+            },
+            "policyChanges": {
+                "title": "9. Policy Changes",
+                "content": "We may update this privacy policy from time to time. When there are significant changes, we will notify you through:\n• In-app notifications\n• Email to registered address\n• Updates on official website\n\nYour continued use of Splitty after changes means you agree to the new policy."
+            },
+            "contact": {
+                "title": "10. Contact Us",
+                "content": "If you have any questions about this privacy policy or how we handle your personal data, please contact us at:"
+            },
+                    "contactInfo": {
+            "email": "Email",
+            "address": "Address",
+            "phone": "Phone"
+        }
+    },
+    "termsOfService": {
+        "title": "Terms of Service",
+        "lastUpdated": "Last updated: January 15, 2025",
+        "introduction": "Welcome to Splitty! These Terms of Service govern your use of our Splitty expense sharing application. By accessing and using Splitty, you agree to comply with these terms.",
+        "acceptance": {
+            "title": "1. Acceptance of Terms",
+            "content": "By downloading, installing, accessing, or using the Splitty application, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. If you do not agree to any part of these terms, please do not use our service."
+        },
+        "serviceDescription": {
+            "title": "2. Description of Service",
+            "content": "Splitty is a mobile application that allows users to:\n• Create and manage expense sharing groups\n• Track and split expenses\n• Calculate and manage debts between members\n• Record payment history and transactions\n• Share receipts and expense-related images\n\nThe service is provided \"as is\" and we reserve the right to modify, suspend, or terminate the service at any time."
+        },
+        "userAccounts": {
+            "title": "3. User Accounts",
+            "content": "To use Splitty, you need to create an account by providing accurate and complete information. You are responsible for:\n• Maintaining the security of your login information\n• Immediately notifying us of any unauthorized use\n• Updating account information when necessary\n• Taking responsibility for all activities under your account\n\nYou must be at least 16 years old to create a Splitty account."
+        },
+        "userResponsibilities": {
+            "title": "4. User Responsibilities",
+            "content": "When using Splitty, you agree to:\n• Provide accurate information about expenses and transactions\n• Respect the privacy and information of other users\n• Not use the service for illegal or fraudulent purposes\n• Not interfere with the normal operation of the application\n• Comply with all applicable laws and regulations\n• Resolve financial disputes peacefully and honestly"
+        },
+        "financialTransactions": {
+            "title": "5. Financial Transactions",
+            "content": "Splitty is a tracking and calculation tool for expenses. We DO NOT:\n• Process actual payments between users\n• Guarantee that payments will be made\n• Take responsibility for financial disputes between users\n• Provide banking or financial services\n\nUsers are solely responsible for actual payments and resolving financial issues with each other. All financial information in the app is for reference only."
+        },
+        "prohibitedActivities": {
+            "title": "6. Prohibited Activities",
+            "content": "You may NOT:\n• Use Splitty for commercial purposes without permission\n• Upload content that violates laws, is pornographic, or harmful\n• Impersonate others or provide false information\n• Attempt to hack, damage, or interfere with the system\n• Spam or send unwanted messages to other users\n• Collect personal information from other users without consent\n• Use the service for money laundering or financial fraud"
+        },
+        "intellectualProperty": {
+            "title": "7. Intellectual Property",
+            "content": "All intellectual property rights in Splitty, including but not limited to design, logos, text, graphics, and source code, belong to us or our licensors.\n\nYou are granted a limited, non-exclusive, non-transferable right to access and use Splitty for personal purposes. You may not copy, modify, distribute, or create derivative works from our application."
+        },
+        "privacyPolicy": {
+            "title": "8. Privacy Policy",
+            "content": "The collection, use, and protection of your personal information is governed by our separate Privacy Policy. By using Splitty, you agree to the collection and use of information in accordance with our Privacy Policy. We are committed to protecting your privacy and only use information for the stated purposes."
+        },
+        "limitationOfLiability": {
+            "title": "9. Limitation of Liability",
+            "content": "To the maximum extent permitted by law, Splitty and related parties will not be liable for:\n• Any direct, indirect, incidental, or consequential damages\n• Loss of data, profits, or business opportunities\n• Service interruptions or technical errors\n• Actions of other users or third parties\n• Financial disputes between users\n\nOur total liability will not exceed $50 USD."
+        },
+        "termination": {
+            "title": "10. Termination",
+            "content": "You may terminate your account at any time by deleting the app and contacting us to delete your data.\n\nWe may suspend or terminate your account if you:\n• Violate these Terms of Service\n• Use the service for illegal purposes\n• Cause harm to the service or other users\n• Remain inactive for an extended period\n\nAfter termination, your access will be revoked and data may be deleted according to our Privacy Policy."
+        },
+        "changesTo": {
+            "title": "11. Changes to Terms",
+            "content": "We may update these Terms of Service at any time. When there are significant changes, we will notify you through:\n• In-app notifications\n• Email to your registered address\n• Updates on our official website\n\nYour continued use of Splitty after changes means you accept the new terms. If you disagree, please stop using the service."
+        },
+        "governingLaw": {
+            "title": "12. Governing Law",
+            "content": "These Terms of Service are governed by the laws of Vietnam. Any disputes arising will be resolved in competent courts in Ho Chi Minh City, Vietnam.\n\nBefore litigation, parties agree to attempt to resolve disputes through good faith negotiation. If resolution cannot be reached within 30 days, disputes will be brought to court."
+        },
+        "contact": {
+            "title": "13. Contact",
+            "content": "If you have any questions about these Terms of Service, please contact us at:"
+        },
+        "contactInfo": {
+            "email": "Email",
+            "address": "Address",
+            "phone": "Phone"
         }
     }
+} 
 } 

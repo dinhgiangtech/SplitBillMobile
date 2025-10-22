@@ -230,7 +230,7 @@ export const MyTextInput = forwardRef<TextFieldActions, TextFieldProps>(
                         <TextInput
                             ref={orgTextInput}
                             {...defInputProps}
-                            style={styles.inputStyle}
+                            style={[styles.inputStyle, inputStyle]}
                             placeholder={placeHolder}
                             placeholderTextColor={placeHolderColor || COLORS.GRAY_100}
                             selectionColor={COLORS.BLUE_500}

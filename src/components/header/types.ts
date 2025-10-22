@@ -1,3 +1,5 @@
+import React from 'react';
+
 export type HeaderProps = {
   onBackPressed?: () => any;
   onGoBack?: () => any;
@@ -15,4 +17,7 @@ export type HeaderProps = {
   children?: any;
   rightComponent?: any;
   hasBorder?: boolean;
+  customStatusBar?: React.ReactNode;
+  statusBarColor?: string;
+  statusBarStyle?: 'default' | 'light-content' | 'dark-content';
 };

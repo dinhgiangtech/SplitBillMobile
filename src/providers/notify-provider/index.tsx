@@ -2,157 +2,159 @@ import RNNetInfo from '@react-native-community/netinfo';
 import { observer, useLocalObservable } from 'mobx-react';
 import React, { useEffect, useRef, useMemo, useCallback } from 'react';
 import messaging from '@react-native-firebase/messaging';
-import PushNotification from 'react-native-push-notification';
+import notifee, { AndroidImportance, AndroidVisibility, EventType } from '@notifee/react-native';
 
 import { NotifyContext } from './context';
 import Navigator from '@/routers/Navigator';
 import ScreenNames, { TabNames } from '@/commons/ScreenNames';
 
-export const NotifyProvider = observer(({ children }: any) => {
-    const storeLocal = useLocalObservable(() => ({}));
+export const NotifyProvider = ({ children }: any) => {
+    // const  = useLocalObservable(() => ({}));
 
     useEffect(() => {
-        requestUserPermission();
+        // Create channel first, before anything else
         createChannel();
-        PushNotification.configure({
-            // (required) Called when a remote is received or opened, or local notification is opened
-            async onNotification (notification:any) {
-                if (notification.channelId) {
-                    console.log('forground',notification);
-                    Navigator.navigateScreen(ScreenNames.notify);
-                }
-                // (required) Called when a remote is received or opened, or local notification is opened
-            },
-      
-            // (optional) Called when Registered Action is pressed and invokeApp is false, if true onNotification will be called (Android)
-            onAction (notification:any) {
-                console.log('ACTION:', notification.action);
-                console.log('NOTIFICATION:', notification);
-      
-                // process the action
-            },
-      
-            // (optional) Called when the user fails to register for remote notifications. Typically occurs when APNS is having issues, or the device is a simulator. (iOS)
-            onRegistrationError (err:any) {
-                console.error(err.message, err);
-            },
-      
-            // IOS ONLY (optional): default: all - Permissions to register.
-            permissions: {
-                alert: true,
-                badge: true,
-                sound: true
-            },
-      
-            // Should the initial notification be popped automatically
-            // default: true
-            popInitialNotification: true,
-      
-            /**
-             * (optional) default: true
-             * - Specified if permissions (ios) and token (android and ios) will requested or not,
-             * - if not, you must call PushNotificationsHandler.requestPermissions() later
-             * - if you are not using remote notification or do not have Firebase installed, use this:
-             *     requestPermissions: Platform.OS === 'ios'
-             */
-            requestPermissions: true
-        });
-    
+        requestUserPermission();
+        setupNotifeeListeners();
     }, []);
 
-    const createChannel = () => {
-        PushNotification.createChannel(
-            {
-                channelId: 'noti', // (required)
-                channelName: 'My channel', // (required)
-                channelDescription: 'A channel to categorise your notifications' // (optional) default: undefined.
-            },
-            (created:any) => console.log(`createChannel returned '${created}'`) // (optional) callback returns whether the channel was created, false means it already existed.
-        );
+    const createChannel = async () => {
+        try {
+            console.log('🔔 Creating notification channel with Notifee...');
+            
+            const channelId = await notifee.createChannel({
+                id: 'default',
+                name: 'Thông báo SplitBill',
+                description: 'Nhận thông báo từ ứng dụng SplitBill',
+                importance: AndroidImportance.HIGH,
+                visibility: AndroidVisibility.PUBLIC,
+                sound: 'default',
+                vibration: true,
+                lights: true,
+                lightColor: '#0066FF'
+            });
+            
+            console.log('✅ Notification channel created:', channelId);
+        } catch (error) {
+            console.log('❌ Error creating channel:', error);
+        }
     };
-    
-    const requestUserPermission = async () => {
-        const authStatus = await messaging().requestPermission({
-            alert: false
+
+    const setupNotifeeListeners = () => {
+        // Handle notification events
+        const unsubscribe = notifee.onForegroundEvent(({ type, detail }) => {
+            switch (type) {
+                case EventType.DISMISSED:
+                    console.log('👋 User dismissed notification', detail.notification);
+                    break;
+                case EventType.PRESS:
+                    console.log('👆 User pressed notification', detail.notification);
+                    Navigator.navigateToDeepScreen([ScreenNames.tabs, TabNames.homeTab], ScreenNames.notification);
+                    break;
+            }
         });
-        const enabled =
-          authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-          authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-    
-        if (enabled) {
-            console.log('Authorization status:', authStatus);
+
+        return unsubscribe;
+    };
+
+    const requestUserPermission = async () => {
+        try {
+            console.log('🔐 Requesting FCM permission...');
+            const authStatus = await messaging().requestPermission({
+                alert: true,
+                announcement: false,
+                badge: true,
+                carPlay: false,
+                provisional: false,
+                sound: true
+            });
+            
+            const enabled = authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+                           authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+        
+            // console.log('🔐 FCM Permission status:', authStatus, 'Enabled:', enabled);
+            
+            // Request Notifee permission for Android 13+
+            const notifeeSettings = await notifee.requestPermission();
+            console.log('🔔 Notifee permission:', notifeeSettings);
+            
+        } catch (error) {
+            console.log('❌ Permission error:', error);
         }
     };
 
     useEffect(() => {
-        // console.log('');
+        console.log('🚀 Setting up FCM messaging...');
         getToken();
+        
         const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-            // console.log(" ====== onMessage", remoteMessage);
-            // alert("d")
-            console.log('onMessage',remoteMessage);
-            PushNotification.localNotification({
-                autoCancel: true,
-                data: 'test',
-                channelId: 'noti',
-                // bigText:
-                //   'This is local notification demo in React Native app. Only shown, when expanded.',
-                // subText: 'Local Notification Demo',
-                // title: 'Local Notification Title',
-                showWhen: true,
-                message: remoteMessage?.notification?.body,
-                vibrate: true,
-                vibration: 300,
-                playSound: true,
-                soundName: 'default',
-                badge: 10
-                // actions: '["Yes", "No"]'
-            });
-      
-           
-        });
-        messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-            console.log(remoteMessage);
-        });
-        messaging().onNotificationOpenedApp((remoteMessage) => {
-            if (remoteMessage) {
-                // Navigator.navigateScreen(ScreenNames.notify);
-                setTimeout(() => {
-                    Navigator.navigateToDeepScreen([ScreenNames.tabs,TabNames.homeTab], ScreenNames.notify);
-                }, 1000);
+            console.log('📨 FCM Message received!', remoteMessage);
+            console.log('📨 Title:', remoteMessage?.notification?.title);
+            console.log('📨 Body:', remoteMessage?.notification?.body);
+            
+            try {
+                // Display notification using Notifee
+                await notifee.displayNotification({
+                    title: remoteMessage?.notification?.title || 'Thông báo',
+                    body: remoteMessage?.notification?.body || 'Bạn có thông báo mới',
+                    android: {
+                        channelId: 'default',
+                        importance: AndroidImportance.HIGH,
+                        pressAction: {
+                            id: 'default'
+                        },
+                        sound: 'default',
+                        vibrationPattern: [300, 500],
+                        lights: ['#0066FF', 300, 1000]
+                    }
+                });
+                console.log('✅ Notification displayed successfully');
+            } catch (error) {
+                console.log('❌ Error displaying notification:', error);
             }
         });
+        
+        messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+            console.log('📨 Background message:', remoteMessage);
+        });
+        
+        messaging().onNotificationOpenedApp((remoteMessage) => {
+            console.log('📱 App opened from notification:', remoteMessage);
+            if (remoteMessage) {
+                // Navigate to notification screen
+            }
+        });
+        
         messaging()
             .getInitialNotification()
             .then((remoteMessage) => {
-               
+                console.log('📱 Initial notification:', remoteMessage);
                 if (remoteMessage) {
-                    // Navigator.navigateScreen(ScreenNames.notify);
-                    setTimeout(() => {
-                        Navigator.navigateToDeepScreen([ScreenNames.tabs,TabNames.homeTab], ScreenNames.notify);
-                    }, 1000);
+                    // Navigate to notification screen
                 }
             });
+            
         return unsubscribe;
-    }, [storeLocal]);
+    }, []);
 
     const getToken = useCallback(() => {
+        console.log('🔑 Getting FCM token...');
         messaging().getToken()
             .then(fcmToken => {
                 if(fcmToken) {
-                    console.log(fcmToken);
+                    console.log('✅ FCM Token:', fcmToken);
+                    console.log('🎯 Copy this token for testing!');
                 } else {
-                    console.log('[FCMService] User does not have a device token');
+                    console.log('❌ No FCM token available');
                 } 
             }).catch(error => {
-                console.log('[FCMService] getToken rejected', error);
+                console.log('❌ FCM Token error:', error);
             });
-    },[]);
+    }, []);
 
-    return (<>
-        <NotifyContext.Provider value={storeLocal}>
+    return (
+        <NotifyContext.Provider value={{}}>
             {children}
         </NotifyContext.Provider>
-    </>
     );
-});
+}

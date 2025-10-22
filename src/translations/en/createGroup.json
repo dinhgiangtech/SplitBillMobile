@@ -1,0 +1,24 @@
+{
+    "title": "Create New Group",
+    "addImage": "Add Group Image",
+    "groupName": {
+        "label": "Group Name",
+        "placeholder": "Enter group name",
+        "error": "Group name is required"
+    },
+    "description": {
+        "label": "Description",
+        "placeholder": "Enter group description",
+        "error": "Description is required"
+    },
+    "category": {
+        "label": "Category",
+        "placeholder": "Enter category",
+        "error": "Category is required"
+    },
+    "currency": {
+        "label": "Currency Type",
+        "placeholder": "VND"
+    },
+    "createButton": "Create Group"
+} 

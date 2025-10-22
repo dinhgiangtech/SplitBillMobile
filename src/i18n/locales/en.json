@@ -1,0 +1,44 @@
+{
+  "common": {
+    "retry": "Retry",
+    "currency": "USD",
+    "someone": "Someone"
+  },
+  "home": {
+    "title": "Home",
+    "youLent": "You lent",
+    "youBorrowed": "You borrowed",
+    "noGroups": "You haven't joined any groups yet",
+    "noActivity": "No recent activity",
+    "startNewGroup": "Start a new group",
+    "startNewGroupDescription": "Create a group and invite your friends",
+    "joinExistingGroup": "Join an existing group",
+    "joinExistingGroupDescription": "Join a group using an invite link or code",
+    "expensePaidBy": "{{name}} paid for {{title}} {{amount}}",
+    "filterByCategory": "Filter by Category",
+    "selectCategory": "Select Category",
+    "allCategories": "All Categories",
+    "filterOptions": "Filter Options",
+    "recentGroups": "Recent Groups",
+    "activeGroups": "Active Groups"
+  },
+  "categories": {
+    "home": "Home",
+    "trip": "Trip", 
+    "couple": "Couple",
+    "party": "Party",
+    "company": "Company",
+    "other": "Other"
+  },
+  "groups": {
+    "create": "Create",
+    "categories": {
+      "home": "Home",
+      "trip": "Trip",
+      "couple": "Couple",
+      "party": "Party",
+      "company": "Company",
+      "other": "Other"
+    }
+  }
+} 

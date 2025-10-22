@@ -3,7 +3,7 @@ import Moment from 'moment';
 const DEFAULT_DATE_FORMAT = 'DD/MM/YYYY';
 const FULL_DATE_FORMAT = 'DD/MM/YYYY HH:mm';
 
-function formatSimpleDate(date: string) { return Moment(date).utc(true).format(DEFAULT_DATE_FORMAT); }
+function formatSimpleDate(date: string,format:string = DEFAULT_DATE_FORMAT) { return Moment(date).utc(true).format(format); }
 
 function getCurrentYear() {
     return new Date().getFullYear();

@@ -1,21 +1,21 @@
-const Languages = {
+export default {
   tabs: {
     home: 'Bạn bè',
     group: 'Nhóm',
     notify: 'Hoạt động',
     account: 'Tài khoản',
     scan: 'Quyét',
-    setting: 'Cài đặt',
+    setting: 'Cài đặt'
   },
   noInternet: {
-    desNoInternet: 'Kết nối bị gián đoạn, vui lòng thử lại!',
+    desNoInternet: 'Kết nối bị gián đoạn, vui lòng thử lại!'
   },
   onboard: {
     register: 'Đăng ký',
     login: 'Đăng nhập',
     policy: 'Điều khoản',
     privacy: 'Chính sách bảo mật',
-    contact: 'Liên hệ',
+    contact: 'Liên hệ'
   },
   register: {
     register: 'Đăng ký',
@@ -28,7 +28,7 @@ const Languages = {
     enterPhoneNumber: 'Nhập số điện thoại',
     confirmPassword: 'Xác nhận lại mật khẩu',
     enterConfirmPassword: 'Nhập lại mật khẩu',
-    passwordNotMatch: 'Mật khẩu không khớp',
+    passwordNotMatch: 'Mật khẩu không khớp'
   },
   errorMsg: {
     noInternet: 'Kết nối bị gián đoạn, vui lòng thử lại!',
@@ -63,7 +63,32 @@ const Languages = {
     noBill: 'Bạn không có hoá đơn nợ cước nào',
     uploading: 'Đang tải ảnh lên',
     payOff: 'Bạn đã thanh toán tất cả các hoá đơn',
-    errQuery: 'Truy vấn thất bại',
+    errQuery: 'Truy vấn thất bại'
   },
+  groupDetail: {
+    title: 'Nhóm',
+    groupSettings: 'Cài đặt nâng cao',
+    members: 'Hội nhóm',
+    addMember: 'Thêm thành viên',
+    inviteViaLink: 'Mời thông qua link',
+    simplifyGroupDebt: 'Đơn giản hóa nợ nhóm',
+    simplifyGroupDebtDesc: 'Tự động gộp các khoản nợ để giảm tổng số lần trả nợ giữa các thành viên trong nhóm.',
+    learnMore: 'Tìm hiểu thêm',
+    splitByShare: 'Chia mặc định',
+    tabs: {
+      expenses: 'Chi tiêu',
+      balances: 'Dư nợ',
+      photos: 'Hình ảnh'
+    }
+  },
+  expense: {
+    food: 'Tiền ăn',
+    rent: 'Tiền phòng',
+    paidBy: 'Trả bởi {{name}}',
+    youBorrowed: 'bạn đã mượn',
+    youLent: 'bạn đã cho mượn'
+  },
+  date: {
+    monthYear: 'Tháng {{month}} {{year}}'
+  }
 };
-export default Languages;

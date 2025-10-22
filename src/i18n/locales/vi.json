@@ -1,0 +1,44 @@
+{
+  "common": {
+    "retry": "Thử lại",
+    "currency": "VNĐ",
+    "someone": "Ai đó"
+  },
+  "home": {
+    "title": "Trang chủ",
+    "youLent": "Bạn cho mượn",
+    "youBorrowed": "Bạn đang nợ",
+    "noGroups": "Bạn chưa tham gia nhóm nào",
+    "noActivity": "Chưa có hoạt động nào",
+    "startNewGroup": "Tạo nhóm mới",
+    "startNewGroupDescription": "Tạo nhóm và mời bạn bè tham gia",
+    "joinExistingGroup": "Tham gia nhóm có sẵn",
+    "joinExistingGroupDescription": "Tham gia nhóm bằng link hoặc mã mời",
+    "expensePaidBy": "{{name}} đã trả {{title}} {{amount}}",
+    "filterByCategory": "Lọc theo loại nhóm",
+    "selectCategory": "Chọn loại nhóm",
+    "allCategories": "Tất cả loại",
+    "filterOptions": "Tùy chọn lọc",
+    "recentGroups": "Nhóm gần đây",
+    "activeGroups": "Nhóm đang hoạt động"
+  },
+  "categories": {
+    "home": "Nhà",
+    "trip": "Du lịch",
+    "couple": "Cặp đôi", 
+    "party": "Tiệc",
+    "company": "Công ty",
+    "other": "Khác"
+  },
+  "groups": {
+    "create": "Tạo",
+    "categories": {
+      "home": "Nhà",
+      "trip": "Du lịch",
+      "couple": "Cặp đôi",
+      "party": "Tiệc",
+      "company": "Công ty",
+      "other": "Khác"
+    }
+  }
+} 

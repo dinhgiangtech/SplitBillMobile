@@ -4,6 +4,7 @@ const ScreenNames = {
   tabs: 'Tabs',
   auth: 'Auth',
   home: 'Home',
+  createGroup: 'CreateGroup',
   contracts: 'Contracts',
   account: 'Account',
   group: 'Group',
@@ -14,23 +15,42 @@ const ScreenNames = {
   register: 'Register',
   addExpense: 'AddExpense',
   groupDetail: 'GroupDetail',
+  createExpense: 'CreateExpense',
+  inviteMember: 'InviteMember',
+  shareGroup: 'ShareGroup',
   listContact: 'ListContact',
+  addMember: 'AddMember',
+  addContact: 'addContact',
+  contact: 'contact',
+  addMemberFromFacebook: 'AddMemberFromFacebook',
+  addMemberFromContacts: 'AddMemberFromContacts',
+  settingGroup: 'SettingGroup',
+  balances: 'Balances',
+  expenseDetail: 'ExpenseDetail',
+  settleDebt: 'SettleDebt',
+  settleDetail: 'SettleDetail',
+  joinGroup: 'JoinGroup',
+  profile: 'Profile',
+  privacyPolicy: 'PrivacyPolicy',
+  termsOfService: 'termsOfService',
+  selectLanguage: 'SelectLanguage',
 };
 
 export const TabNamesArray = [
   'HomeTab',
-  'ContractsTab',
-  'LoanTab',
-  'HistoryTab',
-  'AccountTab',
+  'GroupTab',
+  'ScanTab',
+  'NotificationTab',
+  'SettingTab',
+  'SplashScreen',
 ];
 
 export const TabNames = {
   homeTab: TabNamesArray[0],
-  contractsTab: TabNamesArray[1],
-  loanTab: TabNamesArray[2],
-  historyTab: TabNamesArray[3],
-  accountTab: TabNamesArray[4],
+  groupTab: TabNamesArray[1],
+  scanTab: TabNamesArray[2],
+  notificationTab: TabNamesArray[3],
+  settingTab: TabNamesArray[4],
 };
 
 export default ScreenNames;

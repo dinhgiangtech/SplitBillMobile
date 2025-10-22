@@ -13,14 +13,14 @@ import {Button, HeaderBar, MyTextInput} from '@/components';
 import {TextFieldActions} from '@/components/elements/textfield/types';
 import {COLORS} from '@/theme';
 import FormValidate from '@/utils/FormValidate';
+import PhoneUtils from '@/utils/PhoneUtils';
 import IcCamera from '@/assets/icons/ic_camera.svg';
 import { useAppStore } from '@/hooks/use-app-store';
 import ToastUtils from '@/utils/ToastUtils';
 import SessionManager from '@/managers/SessionManager';
-// import SessionManager from '@/utils/SessionManager';
 
 const Register = observer(({route}: any) => {
-    const [phone, setPhone] = useState('0399999999');
+    const [phone, setPhone] = useState('0987654321');
     const [pass, setPass] = useState('123456789');
     const [email, setEmail] = useState('test@gmail.com');
     const [confirmPass, setConfirmPass] = useState('123456789');
@@ -38,10 +38,20 @@ const Register = observer(({route}: any) => {
 
     const onChangeText = useCallback((value: string, tag?: string) => {
         switch (tag) {
-            case 'phone':
-                setPhone(value);
+            case 'phone': {
+                // Real-time phone formatting and validation with auto-detection
+                const phoneResult = PhoneUtils.normalizePhoneNumber(value); // Auto-detect country
+                setPhone(value); // Keep original input
+                
+                // Clear previous errors when user is typing
                 refPhone.current?.setErrorMsg('');
+                
+                // Optional: Show formatted version if valid
+                // if (phoneResult.isValid && value !== phoneResult.displayFormat) {
+                //     setPhone(phoneResult.displayFormat);
+                // }
                 break;
+            }
             case 'password':
                 setPass(value);
                 refPass.current?.setErrorMsg('');
@@ -91,44 +101,67 @@ const Register = observer(({route}: any) => {
     const onRegister = useCallback(async () => {
         const errMsgFullName = !fullName ? t('auth.emptyFullName') : '';
         refFullName.current?.setErrorMsg(errMsgFullName);
+        
         const errMsgPwd = FormValidate.passValidate(pass,{
             emptyPwd: t('auth.emptyPwd'),
             pwdCheck: t('auth.pwdCheck'),
             pwdNull: t('auth.pwdNull')
         });
+        
         const errMsgEmail = FormValidate.emailValidate(email, {
             emptyEmail: t('auth.emptyEmail'),
             invalidEmail: t('auth.invalidEmail')
         });
+        
         const errMsgConfirm = !confirmPass
             ? t('register.enterConfirmPassword')
             : pass !== confirmPass
                 ? t('register.passwordNotMatch')
                 : '';
 
-        refPhone.current?.setErrorMsg('');
+        // Phone number validation using PhoneUtils with auto-detection
+        let errMsgPhone = '';
+        let normalizedPhone = '';
+        
+        if (!phone.trim()) {
+            errMsgPhone = t('register.enterPhoneNumber');
+        } else {
+            const phoneResult = PhoneUtils.normalizePhoneNumber(phone); // Auto-detect country
+            if (!phoneResult.isValid) {
+                errMsgPhone = phoneResult.errors.join(', ') || t('register.invalidPhoneNumber');
+            } else {
+                normalizedPhone = phoneResult.normalizedFormat; // Will be +CountryCodeNumber
+                
+                // Optional: Log detected country for debugging
+                // console.log('Detected country:', phoneResult.country);
+                // console.log('Display format:', phoneResult.displayFormat);
+            }
+        }
+
+        refPhone.current?.setErrorMsg(errMsgPhone);
         refEmail.current?.setErrorMsg(errMsgEmail);
         refPass.current?.setErrorMsg(errMsgPwd);
         refConfirmPass.current?.setErrorMsg(errMsgConfirm);
-        // const firebaseToken = await messaging().getToken();
-        // console.log("firebaseToken", firebaseToken)
-        // return
-        if (`${errMsgFullName}${errMsgPwd}${errMsgEmail}${errMsgConfirm}`.length === 0) {
+
+        if (`${errMsgFullName}${errMsgPwd}${errMsgEmail}${errMsgConfirm}${errMsgPhone}`.length === 0) {
             try {
                 setIsLoading(true);
                 await messaging().registerDeviceForRemoteMessages();
                 const deviceId = await DeviceInfo.getUniqueId();
-                const firebaseToken = await messaging().getToken();
-                // console.log("firebaseToken", firebaseToken)
+                const fcmToken = await messaging().getToken();
+                
                 const payload = {
                     email,
                     password: pass,
                     fullName,
-                    phoneNumber: phone,
+                    phoneNumber: normalizedPhone, // Send normalized phone (+CountryCodeNumber)
                     avatar,
                     deviceId,
-                    fcmToken: firebaseToken
+                    fcmToken: fcmToken
                 };
+                // console.log('payload', payload)
+                // return
+                
                 const response = await appStore.apiServices.auth.register(payload);
                 if (response && response.errorCode === 0 && response.data) {
                     // Lưu token
@@ -139,7 +172,8 @@ const Register = observer(({route}: any) => {
                         email: response.data.email,
                         fullName: response.data.fullName,
                         avatar: response.data.avatar||'',
-                        token: response.data.token
+                        token: response.data.token,
+                        phoneNumber:response.data.token
                     });
 
                     // Hiện toast thành công (nếu muốn)
@@ -157,7 +191,7 @@ const Register = observer(({route}: any) => {
                 setIsLoading(false);
             }
         }
-    }, [phone, email, pass, confirmPass, fullName, avatar, appStore]);
+    }, [phone, email, pass, confirmPass, fullName, avatar, appStore, t]);
 
     return (
         <KeyboardAvoidingView
@@ -317,9 +351,9 @@ const styles = StyleSheet.create({
     inputStyle: {
         fontFamily: Configs.FontFamily.semiBold,
         color: COLORS.GRAY_500,
-        paddingVertical: 18,
-        fontSize: Configs.FontSize.size16,
-        paddingHorizontal: 12
+        // paddingVertical: 18,
+        fontSize: Configs.FontSize.size16
+        // paddingHorizontal: 12
     },
     marginTop30: {
         // marginTop: 30
@@ -343,7 +377,7 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         borderWidth: 1,
         borderColor: COLORS.GRAY_300,
-        backgroundColor: '#fff'
+        backgroundColor: COLORS.WHITE
     },
     avatarPlaceholderSquare: {
         width: 64,

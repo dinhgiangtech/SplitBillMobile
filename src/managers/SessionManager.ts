@@ -41,9 +41,8 @@ class SessionManager {
 
     tempDataForPropertyValuation : PropertyValuationModel | undefined;
 
-    async initData(callback: any) {
+    async initData() {
         DeviceInfos.DeviceName = await DeviceInfo.getDeviceName();
-
         this.lastTabIndexBeforeOpenAuthTab = 0;
 
         const keys = [
@@ -55,41 +54,44 @@ class SessionManager {
             StorageKeys.KEY_TEMP_DATA_FOR_PROPERTY_VALUATION,
             StorageKeys.KEY_SAVE_LOGIN_PHONE
         ];
-        AsyncStorage.multiGet(keys, (err, stores = []) => {
-            for (let i = 0; i < stores.length; i++) {
-                const store = stores[i];
 
-                if (store[0] === StorageKeys.KEY_ACCESS_TOKEN) {
-                    this.accessToken = store[1];
-                } else if (store[0] === StorageKeys.KEY_SKIP_ONBOARDING) {
-                    try {
-                        this.isSkipOnboarding = store[1] ? JSON.parse(store[1]) : undefined;
-                    } catch (e) { }
-                } else if (store[0] === StorageKeys.KEY_USER_INFO) {
-                    try {
-                        this.userInfo = store[1] ? JSON.parse(store[1]) : undefined;
-                    } catch (e) { }
-                } else if (store[0] === StorageKeys.KEY_RATE) {
-                    try {
-                        this.ratingPoint = store[1] ? JSON.parse(store[1]) : 0;
-                    } catch (e) { }
-                } else if (store[0] === StorageKeys.KEY_SAVE_LOGIN_PHONE) {
-                    try {
-                        this.savePhone = store[1] ? JSON.parse(store[1]) : undefined;
-                    } catch (e) { }
+        return new Promise((resolve) => {
+            AsyncStorage.multiGet(keys, (err, stores = []) => {
+                for (let i = 0; i < stores.length; i++) {
+                    const store = stores[i];
+    
+                    if (store[0] === StorageKeys.KEY_ACCESS_TOKEN) {
+                        this.accessToken = store[1];
+                    } else if (store[0] === StorageKeys.KEY_SKIP_ONBOARDING) {
+                        try {
+                            this.isSkipOnboarding = store[1] ? JSON.parse(store[1]) : undefined;
+                        } catch (e) { }
+                    } else if (store[0] === StorageKeys.KEY_USER_INFO) {
+                        try {
+                            this.userInfo = store[1] ? JSON.parse(store[1]) : undefined;
+                        } catch (e) { }
+                    } else if (store[0] === StorageKeys.KEY_RATE) {
+                        try {
+                            this.ratingPoint = store[1] ? JSON.parse(store[1]) : 0;
+                        } catch (e) { }
+                    } else if (store[0] === StorageKeys.KEY_SAVE_LOGIN_PHONE) {
+                        try {
+                            this.savePhone = store[1] ? JSON.parse(store[1]) : undefined;
+                        } catch (e) { }
+                    }
+                    else if (store[0] === StorageKeys.KEY_ENABLE_FAST_AUTHENTICATION) {
+                        try {
+                            this.isEnableFastAuthentication = store[1] ? JSON.parse(store[1]) : undefined;
+                        } catch (e) { }
+                    }
+                    else if (store[0] === StorageKeys.KEY_TEMP_DATA_FOR_PROPERTY_VALUATION) {
+                        try {
+                            this.tempDataForPropertyValuation = store[1] ? JSON.parse(store[1]) : undefined;
+                        } catch (e) { }
+                    }
                 }
-                else if (store[0] === StorageKeys.KEY_ENABLE_FAST_AUTHENTICATION) {
-                    try {
-                        this.isEnableFastAuthentication = store[1] ? JSON.parse(store[1]) : undefined;
-                    } catch (e) { }
-                }
-                else if (store[0] === StorageKeys.KEY_TEMP_DATA_FOR_PROPERTY_VALUATION) {
-                    try {
-                        this.tempDataForPropertyValuation = store[1] ? JSON.parse(store[1]) : undefined;
-                    } catch (e) { }
-                }
-            }
-            callback();
+                resolve(true);
+            });
         });
     }
 
@@ -168,13 +170,11 @@ class SessionManager {
         else StorageUtils.clearDataOfKey(StorageKeys.KEY_TEMP_DATA_FOR_PROPERTY_VALUATION);
     }
 
-    logout() {
+    async logout() {
+        // Chỉ xóa dữ liệu local
         this.setUserInfo();
         this.setAccessToken();
-        this.setRatingPoint(0);
-        this.setEnableFastAuthentication(false);
         this.lastTabIndexBeforeOpenAuthTab = 0;
-        Navigator.navigateScreen(ScreenNames.auth);
     }
 }
 

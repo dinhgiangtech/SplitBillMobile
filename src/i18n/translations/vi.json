@@ -1,253 +1,761 @@
 {
-    "common": {
-        "cancel": "Hủy",
-        "confirm": "Xác nhận",
-        "save": "Lưu",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "close": "Đóng",
-        "loading": "Đang tải...",
-        "success": "Thành công",
-        "error": "Lỗi",
-        "search": "Tìm kiếm",
-        "back": "Quay lại",
-        "next": "Tiếp theo",
-        "yes": "Có",
-        "no": "Không"
+  "common": {
+    "appName": "Splitty",
+    "cancel": "Huỷ",
+    "confirm": "Xác nhận",
+    "delete": "Xoá",
+    "save": "Lưu",
+    "ok": "OK",
+    "yes": "Có",
+    "no": "Không",
+    "loading": "Đang tải...",
+    "success": "Thành công",
+    "error": "Lỗi",
+    "warning": "Cảnh báo",
+    "info": "Thông tin",
+    "retry": "Thử lại",
+    "next": "Tiếp",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "edit": "Sửa",
+    "update": "Cập nhật",
+    "add": "Thêm",
+    "done": "Xong",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "sort": "Sắp xếp",
+    "copied": "Đã sao chép vào bộ nhớ",
+    "seeMore": "Xem thêm",
+    "required": "Bắt buộc",
+    "selectImage": "Chọn ảnh",
+    "takePhoto": "Chụp ảnh",
+    "chooseFromLibrary": "Chọn từ thư viện",
+    "currency": "{{amount}} VND",
+    "noResults": "Không tìm thấy kết quả",
+    "results": "kết quả"
+  },
+  "tabs": {
+    "home": "Bạn bè",
+    "group": "Nhóm",
+    "notify": "Hoạt động",
+    "account": "Tài khoản",
+    "scan": "Quyét",
+    "setting": "Cài đặt"
+  },
+  "noInternet": {
+    "desNoInternet": "Kết nối bị gián đoạn, vui lòng thử lại!"
+  },
+  "permission": {
+    "contacts": {
+      "title": "Quyền truy cập Danh bạ",
+      "message": "Chúng tôi cần quyền truy cập vào danh bạ để tìm kiếm bạn bè trong danh bạ của bạn",
+      "allow": "Cho phép",
+      "deny": "Từ chối",
+      "denied": "Quyền truy cập danh bạ bị từ chối",
+      "error": "Lỗi truy cập danh bạ",
+      "openSettings": "Vui lòng bật quyền truy cập Danh bạ trong Cài đặt để tìm kiếm bạn bè",
+      "cancel": "Huỷ",
+      "settings": "Mở Cài đặt"
     },
-    "tabs": {
-        "home": "Bạn bè",
-        "group": "Nhóm",
-        "notify": "Hoạt động",
-        "account": "Tài khoản",
-        "scan": "Quyét",
-        "setting": "Cài đặt"
+    "camera": {
+      "title": "Quyền truy cập Camera",
+      "message": "Chúng tôi cần quyền truy cập vào camera để chụp ảnh",
+      "allow": "Cho phép",
+      "deny": "Từ chối",
+      "denied": "Quyền truy cập camera bị từ chối",
+      "error": "Lỗi truy cập camera",
+      "openSettings": "Vui lòng bật quyền truy cập Camera trong Cài đặt để chụp ảnh",
+      "cancel": "Huỷ",
+      "settings": "Mở Cài đặt"
     },
-    "noInternet": {
-        "desNoInternet": "Kết nối bị gián đoạn, vui lòng thử lại!"
+    "photos": {
+      "title": "Quyền truy cập Ảnh",
+      "message": "Chúng tôi cần quyền truy cập vào thư viện ảnh để chọn hình ảnh",
+      "allow": "Cho phép",
+      "deny": "Từ chối",
+      "denied": "Quyền truy cập ảnh bị từ chối",
+      "error": "Lỗi truy cập ảnh",
+      "openSettings": "Vui lòng bật quyền truy cập Ảnh trong Cài đặt để chọn hình ảnh",
+      "cancel": "Huỷ",
+      "settings": "Mở Cài đặt"
+    }
+  },
+  "onboard": {
+    "register": "Đăng ký",
+    "login": "Đăng nhập",
+    "policy": "Điều khoản",
+    "privacy": "Chính sách bảo mật",
+    "contact": "Liên hệ"
+  },
+  "register": {
+    "register": "Đăng ký",
+    "email": "Địa chỉ email",
+    "enterEmail": "Nhập địa chỉ email",
+    "password": "Mật khẩu",
+    "enterPassword": "Nhập mật khẩu",
+    "continue": "Tiếp tục",
+    "phoneNumber": "Số điện thoại",
+    "enterPhoneNumber": "Nhập số điện thoại",
+    "invalidPhoneNumber": "Số điện thoại không đúng định dạng",
+    "confirmPassword": "Xác nhận lại mật khẩu",
+    "enterConfirmPassword": "Nhập lại mật khẩu",
+    "passwordNotMatch": "Mật khẩu không khớp",
+    "fullName": "Họ và tên",
+    "enterFullName": "Nhập họ và tên",
+    "takePhoto": "Chụp ảnh",
+    "chooseFromLibrary": "Chọn từ thư viện",
+    "success": "Đăng ký thành công",
+    "failed": "Đăng ký thất bại"
+  },
+  "auth": {
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "forgotPassword": "Quên mật khẩu",
+    "resetPassword": "Đặt lại mật khẩu",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "fullName": "Họ và tên",
+    "phoneNumber": "Số điện thoại",
+    "loginSuccess": "Đăng nhập thành công",
+    "registerSuccess": "Đăng ký thành công",
+    "loginFailedTryAgain": "Đăng nhập thất bại. Vui lòng thử lại.",
+    "googleLoginFailed": "Đăng nhập Google thất bại. Vui lòng thử lại.",
+    "facebookLoginFailed": "Đăng nhập Facebook thất bại. Vui lòng thử lại.",
+    "appleLoginFailed": "Đăng nhập Apple thất bại. Vui lòng thử lại.",
+    "logoutSuccess": "Đăng xuất thành công",
+    "logoutFailed": "Đăng xuất thất bại",
+    "createAccount": "Tạo tài khoản",
+    "haveAccount": "Đã có tài khoản?",
+    "noAccount": "Chưa có tài khoản?",
+    "loginWith": "Hoặc đăng nhập với",
+    "emptyEmail": "Vui lòng nhập email",
+    "emptyPassword": "Vui lòng nhập mật khẩu",
+    "emptyFullName": "Vui lòng nhập họ và tên",
+    "avatarUpload": "Chọn ảnh đại diện",
+    "emptyPwd": "Vui lòng nhập mật khẩu",
+    "pwdCheck": "Mật khẩu không hợp lệ",
+    "pwdNull": "Mật khẩu không được để trống"
+  },
+  "errorMsg": {
+    "noInternet": "Kết nối bị gián đoạn, vui lòng thử lại!",
+    "sessionExpired": "Phiên làm việc quá hạn, vui lòng đăng nhập lại!",
+    "userNameRequired": "Họ và tên không được để trống",
+    "userNameLength": "Họ và tên không được ít hơn 8 ký tự",
+    "userNameRegex": "Họ và tên không được chứa ký tự đặc biệt hoặc số",
+    "emailNull": "Email không được để trống",
+    "emailRegex": "Email không đúng định dạng",
+    "cardNull": "Số CMND/CCCD không được để trống",
+    "cardRegex": "Số CMND/CCCD phải là số",
+    "cardCheck": "Số CMND/CCCD không hợp lệ",
+    "pwdNull": "Mật khẩu không được để trống",
+    "pwdCheck": "Mật khẩu không được ít hơn 8 ký tự",
+    "conFirmPwd": "Xác nhận mật khẩu không trùng khớp với mật khẩu mới",
+    "phoneIsEmpty": "Số điện thoại không được để trống",
+    "phoneRegex": "Số điện thoại không đúng định dạng",
+    "phoneCount": "Số điện thoại chỉ được 10 số",
+    "birthdayEmpty": "Ngày sinh không được để trống",
+    "birthdayNotNumber": "Ngày sinh không đúng định dạng ví dụ: 01/01/1970",
+    "birthdayAge18": "Chưa đủ 18 tuổi",
+    "birthdayAge95": "Vượt quá 95 tuổi",
+    "logoutMessage": "Bạn có chắc chắc muốn đăng xuất không?",
+    "loanMoneyEmpty": "Số tiền vay không được bỏ trống",
+    "loanMoneyNotValid": "Số tiền vay không được lớn hơn số tiền tối đa",
+    "notEqualZero": "Số tiền vay không thể bằng không",
+    "missingMomo": "Vui lòng cài ứng dụng Momo để có thể thực hiện thanh toán",
+    "missingPaymentMethod": "Vui lòng chọn phương thức thanh toán",
+    "customerCodeEmpty": "Mã khách hàng không được bỏ trống",
+    "providerEmpty": "Vui lòng chọn nhà cung cấp",
+    "msgChannel": "Vui lòng chọn kênh",
+    "noBill": "Bạn không có hoá đơn nợ cước nào",
+    "uploading": "Đang tải ảnh lên",
+    "payOff": "Bạn đã thanh toán tất cả các hoá đơn",
+    "errQuery": "Truy vấn thất bại"
+  },
+  "home": {
+    "title": "Trang chủ",
+    "welcome": "Xin chào",
+    "recentActivity": "Hoạt động gần đây",
+    "viewAll": "Xem tất cả",
+    "noActivity": "Không có hoạt động gần đây",
+    "startNewGroup": "Tạo nhóm mới",
+    "startNewGroupDescription": "Tạo nhóm mới từ đầu",
+    "joinExistingGroup": "Tham gia nhóm",
+    "joinExistingGroupDescription": "Sử dụng liên kết mời để tham gia nhóm",
+    "noGroups": "Bạn chưa có nhóm nào",
+    "noMembers": "Bạn chưa có thành viên nào",
+    "youOwe": "Bạn còn nợ",
+    "youAreOwed": "Bạn được nợ",
+    "createdAt": "Ngày tạo"
+  },
+  "categories": {
+    "home": "Nhà",
+    "trip": "Du lịch",
+    "couple": "Cặp đôi",
+    "party": "Tiệc",
+    "company": "Công ty",
+    "other": "Khác"
+  },
+  "groups": {
+    "title": "Nhóm",
+    "create": "Tạo nhóm",
+    "join": "Tham gia nhóm",
+    "noGroups": "Bạn chưa có nhóm nào",
+    "members": "Thành viên",
+    "settings": "Cài đặt nhóm",
+    "leave": "Rời nhóm",
+    "delete": "Xoá nhóm",
+    "owner": "Người tạo nhóm",
+    "confirmLeave": "Bạn có chắc muốn rời khỏi nhóm này?",
+    "confirmDelete": "Bạn có chắc muốn xoá nhóm này?",
+    "groupName": "Tên nhóm",
+    "description": "Mô tả",
+    "category": "Danh mục",
+    "currency": "Loại tiền tệ",
+    "createSuccess": "Tạo nhóm thành công",
+    "updateSuccess": "Cập nhật nhóm thành công",
+    "leaveSuccess": "Đã rời khỏi nhóm",
+    "deleteSuccess": "Đã xoá nhóm",
+    "alreadyMember": "Bạn đã tham gia nhóm này"
+  },
+  "joinGroup": {
+    "title": "Tham gia nhóm",
+    "mainTitle": "Tham gia nhóm",
+    "description": "Nhập link hoặc mã nhóm để tham gia",
+    "inputLabel": "Link hoặc mã nhóm",
+    "inputPlaceholder": "Ví dụ: ABC123",
+    "validCode": "✓ Mã nhóm hợp lệ",
+    "invalidCode": "⚠ Mã nhóm không hợp lệ",
+    "joinButton": "Tham gia nhóm",
+    "checking": "Đang kiểm tra...",
+    "helpText": "Bạn có thể nhập mã nhóm (ví dụ: ABC123)\nhoặc link đầy đủ từ bạn bè",
+    "errors": {
+      "invalidLink": "Link hoặc mã nhóm không hợp lệ",
+      "groupNotFound": "Không tìm thấy nhóm. Vui lòng kiểm tra lại link hoặc mã nhóm.",
+      "joinFailed": "Không thể tham gia nhóm. Vui lòng thử lại.",
+      "networkError": "Có lỗi xảy ra. Vui lòng thử lại.",
+      "alreadyMember": "Bạn đã tham gia nhóm này"
     },
-    "onboard": {
-        "register": "Đăng ký",
-        "login": "Đăng nhập",
-        "policy": "Điều khoản",
-        "privacy": "Chính sách bảo mật",
-        "contact": "Liên hệ"
+    "success": {
+      "title": "Thành công",
+      "message": "Bạn đã tham gia nhóm thành công!"
+    }
+  },
+  "groupPreview": {
+    "createdBy": "Tạo bởi {{name}}",
+    "members": "Thành viên",
+    "totalExpenses": "Tổng chi phí",
+    "membersTitle": "Thành viên",
+    "moreMembers": "và {{count}} người khác",
+    "joinGroup": "Tham gia nhóm",
+    "joining": "Đang tham gia..."
+  },
+  "expenses": {
+    "title": "Chi tiêu",
+    "add": "Thêm chi tiêu",
+    "edit": "Sửa chi tiêu",
+    "noExpenses": "Chưa có chi tiêu nào",
+    "amount": "Số tiền",
+    "description": "Mô tả",
+    "date": "Ngày",
+    "paidBy": "Người trả",
+    "splitEqually": "Chia đều",
+    "splitUnequally": "Chia không đều",
+    "addSuccess": "Thêm chi tiêu thành công",
+    "updateSuccess": "Cập nhật chi tiêu thành công",
+    "deleteSuccess": "Xoá chi tiêu thành công",
+    "deleteConfirm": "Bạn có chắc muốn xoá chi tiêu này?",
+    "selectPayer": "Chọn người trả",
+    "selectMembers": "Chọn thành viên",
+    "selectImage": "Chọn ảnh",
+    "takePhoto": "Chụp ảnh",
+    "chooseFromLibrary": "Chọn từ thư viện",
+    "selectImageSource": "Chọn nguồn ảnh",
+    "selectFromMembers": "Chọn từ thành viên",
+    "splitByPercentage": "Chia theo tỷ lệ",
+    "splitCustom": "Chia tùy chỉnh",
+    "splitByShares": "Chia theo số lượng",
+    "descriptionRequired": "Mô tả không được để trống",
+    "amountRequired": "Số tiền không được để trống",
+    "totalAmountMismatch": "Tổng số tiền không khớp với tổng số tiền của các thành viên",
+    "youBorrowed": "Bạn đã mượn",
+    "youLent": "Bạn đã cho mượn",
+    "youPaid": "You paid {{amount}}",
+    "someonePaid": "{{name}} paid {{amount}}",
+    "someone": "Someone",
+    "debtBreakdown": "Chi tiết công nợ",
+    "paidTotal": "Đã trả tổng cộng",
+    "owes": "nợ",
+    "expenseDetails": "Chi tiết chi tiêu",
+    "totalAmount": "Tổng số tiền",
+    "splitBetween": "Chia cho",
+    "people": "người",
+    "perPerson": "Mỗi người",
+    "enterValidAmount": "Vui lòng nhập số tiền hợp lệ",
+    "settlementFailed": "Thanh toán thất bại. Vui lòng thử lại."
+  },
+  "profile": {
+    "title": "Hồ sơ",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "changePassword": "Đổi mật khẩu",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "notifications": "Thông báo",
+    "about": "Giới thiệu",
+    "logout": "Đăng xuất",
+    "confirmLogout": "Bạn có chắc muốn đăng xuất?",
+    "updateSuccess": "Cập nhật hồ sơ thành công"
+  },
+  "editProfile": {
+    "title": "Chỉnh sửa hồ sơ",
+    "avatar": "Ảnh đại diện",
+    "uploading": "Đang tải lên...",
+    "avatarUploadSuccess": "Tải ảnh thành công",
+    "avatarUploadError": "Tải ảnh thất bại",
+    "selectAvatar": "Chọn ảnh đại diện",
+    "selectAvatarMessage": "Bạn muốn chọn ảnh từ đâu?",
+    "camera": "Camera",
+    "gallery": "Thư viện",
+    "fullName": "Họ và tên",
+    "fullNamePlaceholder": "Nhập họ và tên",
+    "email": "Email",
+    "emailPlaceholder": "Email không thể chỉnh sửa",
+    "phoneNumber": "Số điện thoại",
+    "phoneNumberPlaceholder": "Nhập số điện thoại",
+    "birthDate": "Ngày sinh",
+    "birthDatePlaceholder": "Chọn ngày sinh",
+    "selectBirthDate": "Chọn ngày sinh",
+    "confirmDate": "Xác nhận",
+    "cancelDate": "Hủy",
+    "gender": "Giới tính",
+    "selectGender": "Chọn giới tính",
+    "selectGenderMessage": "Vui lòng chọn giới tính của bạn",
+    "male": "Nam",
+    "female": "Nữ",
+    "other": "Khác",
+    "age": "tuổi",
+    "updateButton": "Cập nhật thông tin",
+    "updating": "Đang cập nhật...",
+    "updateSuccess": "Cập nhật thành công",
+    "updateError": "Có lỗi xảy ra",
+    "cancel": "Hủy"
+  },
+  "settings": {
+    "title": "Cài đặt nâng cao",
+    "simplifyDebts": "Đơn giản hóa nợ nhóm",
+    "simplifyDebtsDescription": "Tự động kết hợp các khoản nợ để giảm tổng số lần thanh toán giữa các thành viên trong nhóm.",
+    "defaultSplit": "Chia mặc định",
+    "defaultSplitDescription": "Các khoản chi tiêu mới bạn thêm vào nhóm này sẽ mặc định theo cài đặt này, áp dụng cho cá nhân, không phải toàn nhóm.",
+    "notifications": "Thông báo",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "darkMode": "Chế độ tối",
+    "currency": "Tiền tệ",
+    "about": "Giới thiệu",
+    "help": "Trợ giúp & Hỗ trợ",
+    "privacy": "Chính sách riêng tư",
+    "terms": "Điều khoản dịch vụ",
+    "version": "Phiên bản",
+    "vietnamese": "Tiếng Việt",
+    "english": "Tiếng Anh",
+    "logout": "Đăng xuất",
+    "loggingOut": "Đang đăng xuất...",
+    "logoutSuccess": "Đăng xuất thành công",
+    "logoutFailed": "Đăng xuất thất bại",
+    "connectionError": "Không thể kết nối đến máy chủ",
+    "confirmLogout": "Xác nhận đăng xuất",
+    "confirmLogoutMessage": "Bạn có chắc chắn muốn đăng xuất khỏi ứng dụng?",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "aboutUs": "Về chúng tôi",
+    "contactUs": "Liên hệ",
+    "privacyPolicy": "Chính sách bảo mật",
+    "termsOfService": "Điều khoản dịch vụ",
+    "contactDescription": "Nếu bạn có bất kỳ câu hỏi hoặc cần hỗ trợ về {{appName}}, vui lòng liên hệ với chúng tôi:",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "supportRequest": "Yêu cầu hỗ trợ",
+    "emailTemplate": "Xin chào,\n\nTôi cần hỗ trợ về ứng dụng Splitty.\n\nVấn đề của tôi:\n[Vui lòng mô tả vấn đề của bạn ở đây]\n\nCảm ơn!",
+    "emailError": "Lỗi Email",
+    "emailErrorMessage": "Không thể mở ứng dụng email. Vui lòng kiểm tra cài đặt thiết bị.",
+    "phoneError": "Lỗi Cuộc gọi",
+    "phoneErrorMessage": "Không thể thực hiện cuộc gọi. Vui lòng kiểm tra cài đặt thiết bị.",
+    "selectLanguage": "Chọn ngôn ngữ",
+    "selectLanguageDescription": "Chọn ngôn ngữ hiển thị cho ứng dụng"
+  },
+  "errors": {
+    "networkError": "Lỗi kết nối. Vui lòng kiểm tra lại mạng",
+    "serverError": "Lỗi máy chủ",
+    "unauthorized": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại",
+    "forbidden": "Bạn không có quyền truy cập",
+    "notFound": "Không tìm thấy",
+    "validation": "Dữ liệu không hợp lệ",
+    "default": "Có lỗi xảy ra, vui lòng thử lại sau",
+    "sessionExpired": "Phiên đăng nhập của bạn đã hết hạn. Vui lòng đăng nhập lại",
+    "field": {
+      "email": {
+        "invalid": "Email không hợp lệ.",
+        "isExist": "Email đã tồn tại."
+      },
+      "phoneNumber": {
+        "invalid": "Số điện thoại không hợp lệ.",
+        "isExist": "Số điện thoại đã tồn tại."
+      },
+      "string": {
+        "empty": "Trường này không được để trống.",
+        "invalid": "Chuỗi không hợp lệ.",
+        "length": "Độ dài không hợp lệ."
+      },
+      "boolean": {
+        "invalid": "Giá trị boolean không hợp lệ."
+      },
+      "object": {
+        "empty": "Đối tượng không được để trống.",
+        "invalid": "Đối tượng không hợp lệ.",
+        "length": "Độ dài đối tượng không hợp lệ."
+      },
+      "username": {
+        "isExist": "Tên đăng nhập đã tồn tại."
+      },
+      "password": {
+        "match": "Mật khẩu không khớp.",
+        "length": "Độ dài mật khẩu không hợp lệ.",
+        "invalid": "Mật khẩu không hợp lệ.",
+        "beSame": "Mật khẩu phải giống nhau."
+      },
+      "otp": {
+        "invalid": "OTP không hợp lệ.",
+        "expirate": "OTP đã hết hạn.",
+        "tooSoon": "Yêu cầu OTP quá nhanh."
+      },
+      "number": {
+        "empty": "Số không được để trống.",
+        "invalid": "Số không hợp lệ."
+      },
+      "array": {
+        "empty": "Mảng không được để trống.",
+        "invalid": "Mảng không hợp lệ."
+      },
+      "idToken": {
+        "invalid": "ID token không hợp lệ."
+      },
+      "accessToken": {
+        "invalid": "Access token không hợp lệ."
+      }
     },
-    "register": {
-        "register": "Đăng ký",
-        "email": "Địa chỉ email",
-        "enterEmail": "Nhập địa chỉ email",
-        "password": "Mật khẩu",
-        "enterPassword": "Nhập mật khẩu",
-        "continue": "Tiếp tục",
-        "phoneNumber": "Số điện thoại",
-        "enterPhoneNumber": "Nhập số điện thoại",
-        "confirmPassword": "Xác nhận lại mật khẩu",
-        "enterConfirmPassword": "Nhập lại mật khẩu",
-        "passwordNotMatch": "Mật khẩu không khớp",
-        "fullName": "Họ và tên",
-        "enterFullName": "Nhập họ và tên",
-        "takePhoto": "Chụp ảnh",
-        "chooseFromLibrary": "Chọn từ thư viện",
-        "success": "Đăng ký thành công"
+    "server": {
+      "internal": "Lỗi máy chủ.",
+      "error": "Lỗi máy chủ.",
+      "success": "Thành công.",
+      "forbidden": "Bạn không có quyền.",
+      "unauthorize": "Chưa xác thực.",
+      "badRequest": "Yêu cầu không hợp lệ."
+    },
+    "user": {
+      "invalid": "Người dùng không hợp lệ.",
+      "notFound": "Không tìm thấy người dùng."
     },
     "auth": {
-        "login": "Đăng nhập",
-        "register": "Đăng ký",
-        "forgotPassword": "Quên mật khẩu?",
-        "email": "Email",
-        "password": "Mật khẩu",
-        "confirmPassword": "Xác nhận mật khẩu",
-        "fullName": "Họ và tên",
-        "phoneNumber": "Số điện thoại",
-        "loginSuccess": "Đăng nhập thành công",
-        "registerSuccess": "Đăng ký thành công",
-        "logout": "Đăng xuất",
-        "loginWith": "Hoặc đăng nhập với",
-        "noAccount": "Bạn chưa có tài khoản?",
-        "hasAccount": "Bạn đã có tài khoản?",
-        "passwordNotMatch": "Mật khẩu không khớp",
-        "emptyEmail": "Vui lòng nhập email",
-        "emptyPassword": "Vui lòng nhập mật khẩu",
-        "emptyFullName": "Vui lòng nhập họ và tên",
-        "avatarUpload": "Chọn ảnh đại diện",
-        "emptyPwd": "Vui lòng nhập mật khẩu",
-        "pwdCheck": "Mật khẩu không hợp lệ",
-        "pwdNull": "Mật khẩu không được để trống"
+      "missDeviceId": "Thiếu Device ID.",
+      "missFirebaseToken": "Thiếu Firebase token.",
+      "forbidden": "Bạn không có quyền.",
+      "unauthorized": "Chưa xác thực.",
+      "facebookConnect": "Kết nối Facebook thất bại.",
+      "googleConnect": "Kết nối Google thất bại.",
+      "appleConnect": "Kết nối Apple thất bại."
     },
-    "errorMsg": {
-        "noInternet": "Kết nối bị gián đoạn, vui lòng thử lại!",
-        "sessionExpired": "Phiên làm việc quá hạn, vui lòng đăng nhập lại!",
-        "userNameRequired": "Họ và tên không được để trống",
-        "userNameLength": "Họ và tên không được ít hơn 8 ký tự",
-        "userNameRegex": "Họ và tên không được chứa ký tự đặc biệt hoặc số",
-        "emailNull": "Email không được để trống",
-        "emailRegex": "Email không đúng định dạng",
-        "cardNull": "Số CMND/CCCD không được để trống",
-        "cardRegex": "Số CMND/CCCD phải là số",
-        "cardCheck": "Số CMND/CCCD không hợp lệ",
-        "pwdNull": "Mật khẩu không được để trống",
-        "pwdCheck": "Mật khẩu không được ít hơn 8 ký tự",
-        "conFirmPwd": "Xác nhận mật khẩu không trùng khớp với mật khẩu mới",
-        "phoneIsEmpty": "Số điện thoại không được để trống",
-        "phoneRegex": "Số điện thoại không đúng định dạng",
-        "phoneCount": "Số điện thoại chỉ được 10 số",
-        "birthdayEmpty": "Ngày sinh không được để trống",
-        "birthdayNotNumber": "Ngày sinh không đúng định dạng ví dụ: 01/01/1970",
-        "birthdayAge18": "Chưa đủ 18 tuổi",
-        "birthdayAge95": "Vượt quá 95 tuổi",
-        "logoutMessage": "Bạn có chắc chắc muốn đăng xuất không?",
-        "loanMoneyEmpty": "Số tiền vay không được bỏ trống",
-        "loanMoneyNotValid": "Số tiền vay không được lớn hơn số tiền tối đa",
-        "notEqualZero": "Số tiền vay không thể bằng không",
-        "missingMomo": "Vui lòng cài ứng dụng Momo để có thể thực hiện thanh toán",
-        "missingPaymentMethod": "Vui lòng chọn phương thức thanh toán",
-        "customerCodeEmpty": "Mã khách hàng không được bỏ trống",
-        "providerEmpty": "Vui lòng chọn nhà cung cấp",
-        "msgChannel": "Vui lòng chọn kênh",
-        "noBill": "Bạn không có hoá đơn nợ cước nào",
-        "uploading": "Đang tải ảnh lên",
-        "payOff": "Bạn đã thanh toán tất cả các hoá đơn",
-        "errQuery": "Truy vấn thất bại"
-    },
-    "home": {
-        "title": "Trang chủ",
-        "welcome": "Xin chào",
-        "recentActivities": "Hoạt động gần đây",
-        "viewAll": "Xem tất cả",
-        "emptyData": "Không có dữ liệu"
-    },
-    "groups": {
-        "title": "Nhóm",
-        "createGroup": "Tạo nhóm",
-        "members": "Thành viên",
-        "addMember": "Thêm thành viên",
-        "groupName": "Tên nhóm",
-        "groupDescription": "Mô tả nhóm",
-        "emptyGroups": "Bạn chưa tham gia nhóm nào",
-        "totalExpense": "Tổng chi tiêu",
-        "yourBalance": "Số dư của bạn",
-        "youOwe": "Bạn nợ",
-        "owesYou": "Nợ bạn"
-    },
-    "expenses": {
-        "title": "Chi tiêu",
-        "addExpense": "Thêm chi tiêu",
-        "amount": "Số tiền",
-        "paidBy": "Người trả",
-        "splitEqually": "Chia đều",
-        "splitUnequally": "Chia không đều",
-        "date": "Ngày",
-        "description": "Mô tả",
-        "category": "Danh mục",
-        "receipt": "Hóa đơn",
-        "addPhoto": "Thêm ảnh",
-        "selectCategory": "Chọn danh mục",
-        "enterAmount": "Nhập số tiền",
-        "categories": {
-            "food": "Ăn uống",
-            "transport": "Di chuyển",
-            "shopping": "Mua sắm",
-            "entertainment": "Giải trí",
-            "bills": "Hóa đơn",
-            "health": "Sức khỏe",
-            "travel": "Du lịch",
-            "other": "Khác"
-        }
-    },
-    "settings": {
-        "title": "Cài đặt",
-        "language": "Ngôn ngữ",
-        "selectLanguage": "Chọn ngôn ngữ",
-        "notification": "Thông báo",
-        "darkMode": "Chế độ tối",
-        "aboutUs": "Về chúng tôi",
-        "privacyPolicy": "Chính sách bảo mật",
-        "termsOfService": "Điều khoản dịch vụ",
-        "contactUs": "Liên hệ",
-        "version": "Phiên bản",
-        "vietnamese": "Tiếng Việt",
-        "english": "Tiếng Anh",
-        "logout": "Đăng xuất"
-    },
-    "errors": {
-        "networkError": "Lỗi kết nối. Vui lòng kiểm tra lại mạng",
-        "serverError": "Lỗi máy chủ",
-        "unauthorized": "Phiên đăng nhập hết hạn",
-        "forbidden": "Bạn không có quyền truy cập",
-        "notFound": "Không tìm thấy",
-        "validation": "Dữ liệu không hợp lệ",
-        "default": "Có lỗi xảy ra, vui lòng thử lại sau",
-        "field": {
-            "email": {
-                "invalid": "Email không hợp lệ.",
-                "isExist": "Email đã tồn tại."
-            },
-            "phoneNumber": {
-                "invalid": "Số điện thoại không hợp lệ.",
-                "isExist": "Số điện thoại đã tồn tại."
-            },
-            "string": {
-                "empty": "Trường này không được để trống.",
-                "invalid": "Chuỗi không hợp lệ.",
-                "length": "Độ dài không hợp lệ."
-            },
-            "boolean": {
-                "invalid": "Giá trị boolean không hợp lệ."
-            },
-            "object": {
-                "empty": "Đối tượng không được để trống.",
-                "invalid": "Đối tượng không hợp lệ.",
-                "length": "Độ dài đối tượng không hợp lệ."
-            },
-            "username": {
-                "isExist": "Tên đăng nhập đã tồn tại."
-            },
-            "password": {
-                "match": "Mật khẩu không khớp.",
-                "length": "Độ dài mật khẩu không hợp lệ.",
-                "invalid": "Mật khẩu không hợp lệ.",
-                "beSame": "Mật khẩu phải giống nhau."
-            },
-            "otp": {
-                "invalid": "OTP không hợp lệ.",
-                "expirate": "OTP đã hết hạn.",
-                "tooSoon": "Yêu cầu OTP quá nhanh."
-            },
-            "number": {
-                "empty": "Số không được để trống.",
-                "invalid": "Số không hợp lệ."
-            },
-            "array": {
-                "empty": "Mảng không được để trống.",
-                "invalid": "Mảng không hợp lệ."
-            },
-            "idToken": {
-                "invalid": "ID token không hợp lệ."
-            },
-            "accessToken": {
-                "invalid": "Access token không hợp lệ."
-            }
-        },
-        "server": {
-            "internal": "Lỗi máy chủ.",
-            "error": "Lỗi máy chủ.",
-            "success": "Thành công.",
-            "forbidden": "Bạn không có quyền.",
-            "unauthorize": "Chưa xác thực.",
-            "badRequest": "Yêu cầu không hợp lệ."
-        },
-        "user": {
-            "invalid": "Người dùng không hợp lệ.",
-            "notFound": "Không tìm thấy người dùng."
-        },
-        "auth": {
-            "missDeviceId": "Thiếu Device ID.",
-            "missFirebaseToken": "Thiếu Firebase token.",
-            "forbidden": "Bạn không có quyền.",
-            "unauthorized": "Chưa xác thực.",
-            "facebookConnect": "Kết nối Facebook thất bại.",
-            "googleConnect": "Kết nối Google thất bại."
-        }
+    "group": {
+      "alreadyMember": "Bạn đã tham gia nhóm này"
     }
-} 
+  },
+  "createGroup": {
+    "title": "Tạo nhóm mới",
+    "addPhoto": "Thêm ảnh",
+    "groupName": {
+      "label": "Tên nhóm",
+      "placeholder": "Nhập tên nhóm",
+      "error": "Tên nhóm không được để trống"
+    },
+    "type": {
+      "title": "Loại nhóm",
+      "trip": "Du lịch",
+      "home": "Nhà cửa",
+      "couple": "Cặp đôi",
+      "party": "Nhậu",
+      "company": "Công ty",
+      "other": "Khác"
+    },
+    "category": "Loại nhóm",
+    "currency": {
+      "title": "Loại tiền tệ",
+      "placeholder": "VND"
+    },
+    "validation": {
+      "groupName": {
+        "required": "Tên nhóm không được để trống",
+        "minlength": "Tên nhóm phải có ít nhất 3 ký tự",
+        "maxlength": "Tên nhóm không được vượt quá 100 ký tự"
+      }
+    }
+  },
+  "groupDetail": {
+    "title": "Nhóm",
+    "tabs": {
+      "expenses": "Chi tiêu",
+      "balances": "Dư nợ",
+      "photos": "Hình ảnh",
+      "history": "Lịch sử thanh toán"
+    },
+    "myExpenses": "Chi tiêu của tôi",
+    "totalExpenses": "Tổng chi tiêu",
+    "addMember": "Thêm thành viên",
+    "inviteViaLink": "Mời thông qua link",
+    "paidBy": "Trả bởi {name}",
+    "settings": "Cài đặt",
+    "addExpense": "Thêm chi tiêu",
+    "expenseDate": {
+      "today": "Hôm nay",
+      "yesterday": "Hôm qua",
+      "dateFormat": "DD tháng MM, YYYY"
+    },
+    "expense": {
+      "youBorrowed": "bạn đã mượn",
+      "youLent": "bạn đã cho mượn"
+    },
+    "history": {
+      "title": "Lịch sử thanh toán",
+      "noPaymentHistory": "Không có lịch sử thanh toán"
+    },
+    "totalGroupExpenses": "Tổng chi tiêu nhóm",
+    "youBorrowed": "Bạn đã mượn",
+    "youLent": "Bạn đã cho mượn",
+    "emptyGroupActionsTitle": "Nhóm của bạn chưa có đủ thành viên",
+    "alreadyMember": "Bạn đã tham gia nhóm này",
+    "noInviteLink": "Không có link mời",
+    "shareMessage": "🎉 Tham gia cùng mình quản lý chi tiêu nhóm \"{{groupName}}\"!\n\n💰 Chia tiền dễ dàng, minh bạch\n📊 Theo dõi chi tiêu rõ ràng\n🤝 Không còn tranh cãi về tiền bạc\n\nTải SplitBill và tham gia ngay: {{inviteLink}}"
+  },
+  "addMember": {
+    "title": "Thêm thành viên",
+    "search": "Tìm kiếm",
+    "add": "Thêm",
+    "addNewContact": "Thêm liên hệ mới",
+    "addNewText": "Thêm liên hệ mới",
+    "friendsOnSplitwise": "Bạn bè trên Splitty",
+    "alreadyInGroup": "Đã có trong nhóm",
+    "addFromFacebook": "Tìm bạn bè trên Facebook",
+    "addFromContacts": "Tìm bạn bè trong danh bạ",
+    "addContact": "Thêm liên hệ mới",
+    "addedMembers": "Thành viên đã thêm",
+    "addMemberSuccess": "Thêm thành viên thành công",
+    "submit": "Thêm thành viên",
+    "error": {
+      "memberExists": "Thành viên  đã tồn tại trong nhóm"
+    },
+    "success": {
+      "addMember": "Thành viên đã được thêm thành công"
+    },
+    "searchPlaceholder": "Nhập tên, email hoặc số điện thoại",
+    "unnamedContact": "Liên hệ không được đặt tên",
+    "unnamedInitial": "U",
+    "fromContacts": "Từ danh bạ của bạn"
+  },
+  "addContact": {
+    "title": "Thêm liên hệ mới",
+    "name": "Tên",
+    "namePlaceholder": "Nhập tên",
+    "contact": "Số điện thoại hoặc email",
+    "contactPlaceholder": "Nhập số điện thoại hoặc email",
+    "note": "Không lo lắng, không có gì được gửi đi",
+    "add": "Thêm",
+    "cancel": "Huỷ",
+    "errors": {
+      "nameRequired": "Tên không được để trống",
+      "contactRequired": "Số điện thoại hoặc email không được để trống",
+      "invalidEmail": "Định dạng email không hợp lệ",
+      "invalidPhone": "Số điện thoại không hợp lệ"
+    },
+    "success": {
+      "addContact": "Liên hệ đã được thêm thành công"
+    },
+    "addedMembers": "Thành viên đã thêm"
+  },
+  "balances": {
+    "title": "Số dư",
+    "empty": "Không có số dư nào",
+    "remind": "Nhắc",
+    "markAsPaid": "Đánh dấu đã trả",
+    "payPartial": "Trả 1 phần",
+    "payFull": "Trả hết",
+    "noContactInfo": "Không có thông tin liên hệ"
+  },
+  "settleDebt": {
+    "title": "Thanh toán",
+    "settle": "Thanh toán",
+    "enterValidAmount": "Vui lòng nhập số tiền hợp lệ",
+    "settlementSuccess": "Thanh toán thành công",
+    "settlementFailed": "Thanh toán thất bại. Vui lòng thử lại."
+  },
+  "settleDetail": {
+    "title": "Chi tiết hoàn trả",
+    "youPaid": "Bạn đã trả cho {{name}}",
+    "paidYou": "{{name}} đã trả cho bạn",
+    "group": "Nhóm",
+    "date": "Thời gian hoàn trả",
+    "status": "Trạng thái",
+    "note": "Ghi chú",
+    "status": {
+      "confirmed": "Đã xác nhận",
+      "pending": "Đang chờ",
+      "cancelled": "Đã hủy"
+    }
+  },
+  "notification": {
+    "title": "Thông báo",
+    "loading": "Đang tải thông báo...",
+    "empty_title": "Chưa có thông báo",
+    "empty_message": "Các thông báo về chi tiêu và nhóm sẽ hiển thị ở đây",
+    "types": {
+      "expense_created": "Chi tiêu mới",
+      "member_added": "Tham gia nhóm mới",
+      "debt_paid": "Đã thanh toán",
+      "debt_request": "Yêu cầu thanh toán",
+      "debt_reminder": "Nhắc nhở nợ",
+      "member_added_by_link": "Tham gia nhóm qua link"
+    },
+    "expense_created": "đã thêm chi tiêu",
+    "member_added": "đã thêm bạn vào nhóm",
+    "debt_paid": "đã thanh toán",
+    "debt_request": "yêu cầu bạn thanh toán",
+    "debt_reminder": "Nhắc nhở: Bạn còn nợ",
+    "with_amount": "với số tiền",
+    "in_group": "trong nhóm",
+    "to_you_in_group": "cho bạn trong nhóm",
+    "to": "cho",
+    "member_added_by_link": "đã tham gia nhóm ",
+    "via_link": "qua link"
+  },
+  "legal": {
+    "privacyPolicy": {
+      "title": "Chính sách Bảo mật",
+      "lastUpdated": "Cập nhật lần cuối: 15/01/2025",
+      "introduction": "Chào mừng bạn đến với Splitty! Chúng tôi cam kết bảo vệ quyền riêng tư và thông tin cá nhân của bạn. Chính sách bảo mật này giải thích cách chúng tôi thu thập, sử dụng, và bảo vệ thông tin của bạn khi sử dụng ứng dụng chia sẻ chi phí Splitty.",
+      "dataCollection": {
+        "title": "1. Thông tin chúng tôi thu thập",
+        "personalInfo": {
+          "title": "Thông tin cá nhân:",
+          "content": "• Họ và tên, email, số điện thoại\n• Ảnh đại diện (nếu bạn cung cấp)\n• Ngày sinh và giới tính\n• Thông tin đăng nhập (mật khẩu được mã hóa)"
+        },
+        "expenseInfo": {
+          "title": "Thông tin chi tiêu:",
+          "content": "• Chi tiết các khoản chi tiêu trong nhóm\n• Lịch sử thanh toán và chia sẻ chi phí\n• Thông tin về các nhóm bạn tham gia\n• Ảnh hóa đơn (nếu bạn tải lên)"
+        },
+        "deviceInfo": {
+          "title": "Thông tin thiết bị:",
+          "content": "• Thông tin thiết bị và hệ điều hành\n• Địa chỉ IP và dữ liệu sử dụng ứng dụng\n• Token thiết bị để gửi thông báo đẩy"
+        }
+      },
+      "dataUsage": {
+        "title": "2. Cách chúng tôi sử dụng thông tin",
+        "content": "Chúng tôi sử dụng thông tin của bạn để:\n• Cung cấp và vận hành dịch vụ Splitty\n• Quản lý tài khoản và xác thực người dùng\n• Tính toán và chia sẻ chi phí trong nhóm\n• Gửi thông báo về hoạt động nhóm và thanh toán\n• Cải thiện trải nghiệm người dùng\n• Hỗ trợ khách hàng khi cần thiết\n• Tuân thủ các yêu cầu pháp lý"
+      },
+      "dataSharing": {
+        "title": "3. Chia sẻ thông tin",
+        "content": "Chúng tôi chỉ chia sẻ thông tin của bạn trong các trường hợp sau:\n• Với các thành viên trong cùng nhóm chi tiêu (tên, ảnh đại diện, thông tin chi tiêu liên quan)\n• Với các nhà cung cấp dịch vụ đáng tin cậy (Firebase, dịch vụ lưu trữ đám mây)\n• Khi có yêu cầu pháp lý từ cơ quan có thẩm quyền\n• Để bảo vệ quyền lợi và an toàn của Splitty và người dùng\n\nChúng tôi KHÔNG bán hoặc cho thuê thông tin cá nhân của bạn cho bên thứ ba."
+      },
+      "dataSecurity": {
+        "title": "4. Bảo mật dữ liệu",
+        "content": "Chúng tôi áp dụng các biện pháp bảo mật nghiêm ngặt:\n• Mã hóa dữ liệu khi truyền tải và lưu trữ\n• Xác thực đa lớp cho các tài khoản\n• Giám sát và kiểm tra bảo mật thường xuyên\n• Hạn chế quyền truy cập dữ liệu cho nhân viên\n• Sử dụng các dịch vụ đám mây an toàn (Firebase, AWS)\n\nTuy nhiên, không có hệ thống nào hoàn toàn an toàn 100%. Chúng tôi khuyến khích bạn sử dụng mật khẩu mạnh và không chia sẻ thông tin đăng nhập."
+      },
+      "userRights": {
+        "title": "5. Quyền của bạn",
+        "content": "Bạn có quyền:\n• Truy cập và xem thông tin cá nhân của mình\n• Chỉnh sửa hoặc cập nhật thông tin cá nhân\n• Yêu cầu xóa tài khoản và dữ liệu cá nhân\n• Từ chối nhận thông báo marketing (nếu có)\n• Yêu cầu sao chép dữ liệu cá nhân\n• Khiếu nại về việc xử lý dữ liệu cá nhân\n\nĐể thực hiện các quyền này, vui lòng liên hệ với chúng tôi qua thông tin bên dưới."
+      },
+      "dataRetention": {
+        "title": "6. Thời gian lưu trữ dữ liệu",
+        "content": "Chúng tôi lưu trữ thông tin của bạn trong thời gian:\n• Tài khoản hoạt động: Trong suốt thời gian bạn sử dụng Splitty\n• Sau khi xóa tài khoản: Tối đa 30 ngày để xử lý các giao dịch còn lại\n• Dữ liệu sao lưu: Tối đa 90 ngày trong hệ thống sao lưu\n• Dữ liệu pháp lý: Theo yêu cầu của pháp luật Việt Nam\n\nSau thời gian này, dữ liệu sẽ được xóa vĩnh viễn khỏi hệ thống."
+      },
+      "thirdParty": {
+        "title": "7. Dịch vụ bên thứ ba",
+        "content": "Splitty sử dụng các dịch vụ bên thứ ba sau:\n• Firebase (Google): Xác thực, cơ sở dữ liệu, thông báo đẩy\n• Dịch vụ lưu trữ đám mây: Lưu trữ ảnh và tệp tin\n• Dịch vụ phân tích: Cải thiện hiệu suất ứng dụng\n• Cổng thanh toán: Xử lý giao dịch thanh toán (nếu có)\n\nCác dịch vụ này có chính sách bảo mật riêng và chúng tôi khuyến khích bạn đọc kỹ trước khi sử dụng."
+      },
+      "childrenPrivacy": {
+        "title": "8. Quyền riêng tư trẻ em",
+        "content": "Splitty không dành cho trẻ em dưới 16 tuổi. Chúng tôi không cố ý thu thập thông tin cá nhân từ trẻ em dưới 16 tuổi. Nếu bạn là cha mẹ hoặc người giám hộ và biết rằng con em mình đã cung cấp thông tin cá nhân cho chúng tôi, vui lòng liên hệ để chúng tôi xóa thông tin đó."
+      },
+      "policyChanges": {
+        "title": "9. Thay đổi chính sách",
+        "content": "Chúng tôi có thể cập nhật chính sách bảo mật này theo thời gian. Khi có thay đổi quan trọng, chúng tôi sẽ thông báo cho bạn qua:\n• Thông báo trong ứng dụng\n• Email đến địa chỉ đã đăng ký\n• Cập nhật trên trang web chính thức\n\nViệc bạn tiếp tục sử dụng Splitty sau khi thay đổi có nghĩa là bạn đồng ý với chính sách mới."
+      },
+      "contact": {
+        "title": "10. Liên hệ với chúng tôi",
+        "content": "Nếu bạn có bất kỳ câu hỏi nào về chính sách bảo mật này hoặc cách chúng tôi xử lý dữ liệu cá nhân của bạn, vui lòng liên hệ với chúng tôi qua:"
+      },
+      "contactInfo": {
+        "email": "Email",
+        "address": "Địa chỉ",
+        "phone": "Điện thoại"
+      }
+    },
+    "termsOfService": {
+      "title": "Điều khoản Sử dụng",
+      "lastUpdated": "Cập nhật lần cuối: 15/01/2025",
+      "introduction": "Chào mừng bạn đến với Splitty! Những điều khoản sử dụng này quy định việc sử dụng ứng dụng chia sẻ chi phí Splitty của chúng tôi. Bằng việc truy cập và sử dụng Splitty, bạn đồng ý tuân thủ các điều khoản này.",
+      "acceptance": {
+        "title": "1. Chấp nhận Điều khoản",
+        "content": "Bằng việc tải xuống, cài đặt, truy cập hoặc sử dụng ứng dụng Splitty, bạn xác nhận rằng bạn đã đọc, hiểu và đồng ý bị ràng buộc bởi các Điều khoản Sử dụng này. Nếu bạn không đồng ý với bất kỳ phần nào của các điều khoản này, vui lòng không sử dụng dịch vụ của chúng tôi."
+      },
+      "serviceDescription": {
+        "title": "2. Mô tả Dịch vụ",
+        "content": "Splitty là một ứng dụng di động cho phép người dùng:\n• Tạo và quản lý các nhóm chia sẻ chi phí\n• Theo dõi và phân chia các khoản chi tiêu\n• Tính toán và quản lý công nợ giữa các thành viên\n• Ghi lại lịch sử thanh toán và giao dịch\n• Chia sẻ hóa đơn và hình ảnh liên quan đến chi phí\n\nDịch vụ được cung cấp \"như hiện tại\" và chúng tôi có quyền thay đổi, tạm ngừng hoặc chấm dứt dịch vụ bất kỳ lúc nào."
+      },
+      "userAccounts": {
+        "title": "3. Tài khoản Người dùng",
+        "content": "Để sử dụng Splitty, bạn cần tạo một tài khoản bằng cách cung cấp thông tin chính xác và đầy đủ. Bạn có trách nhiệm:\n• Duy trì tính bảo mật của thông tin đăng nhập\n• Thông báo ngay lập tức cho chúng tôi về bất kỳ việc sử dụng trái phép nào\n• Cập nhật thông tin tài khoản khi cần thiết\n• Chịu trách nhiệm về tất cả hoạt động diễn ra dưới tài khoản của bạn\n\nBạn phải đủ 16 tuổi trở lên để tạo tài khoản Splitty."
+      },
+      "userResponsibilities": {
+        "title": "4. Trách nhiệm Người dùng",
+        "content": "Khi sử dụng Splitty, bạn đồng ý:\n• Cung cấp thông tin chính xác về các khoản chi tiêu và giao dịch\n• Tôn trọng quyền riêng tư và thông tin của người dùng khác\n• Không sử dụng dịch vụ cho mục đích bất hợp pháp hoặc gian lận\n• Không can thiệp vào hoạt động bình thường của ứng dụng\n• Tuân thủ tất cả luật pháp và quy định hiện hành\n• Giải quyết tranh chấp tài chính một cách hòa bình và trung thực"
+      },
+      "financialTransactions": {
+        "title": "5. Giao dịch Tài chính",
+        "content": "Splitty là một công cụ theo dõi và tính toán chi phí. Chúng tôi KHÔNG:\n• Xử lý thanh toán thực tế giữa người dùng\n• Đảm bảo việc thanh toán sẽ được thực hiện\n• Chịu trách nhiệm về tranh chấp tài chính giữa người dùng\n• Cung cấp dịch vụ ngân hàng hoặc tài chính\n\nNgười dùng tự chịu trách nhiệm về việc thanh toán thực tế và giải quyết các vấn đề tài chính với nhau. Tất cả thông tin tài chính trong ứng dụng chỉ mang tính chất tham khảo."
+      },
+      "prohibitedActivities": {
+        "title": "6. Hoạt động Bị cấm",
+        "content": "Bạn KHÔNG được:\n• Sử dụng Splitty cho mục đích thương mại mà không có sự cho phép\n• Tải lên nội dung vi phạm pháp luật, khiêu dâm, hoặc có hại\n• Giả mạo danh tính hoặc cung cấp thông tin sai lệch\n• Cố gắng hack, phá hoại, hoặc can thiệp vào hệ thống\n• Spam hoặc gửi tin nhắn không mong muốn đến người dùng khác\n• Thu thập thông tin cá nhân của người dùng khác mà không có sự đồng ý\n• Sử dụng dịch vụ để rửa tiền hoặc gian lận tài chính"
+      },
+      "intellectualProperty": {
+        "title": "7. Sở hữu Trí tuệ",
+        "content": "Tất cả quyền sở hữu trí tuệ trong Splitty, bao gồm nhưng không giới hạn ở thiết kế, logo, văn bản, đồ họa, và mã nguồn, đều thuộc về chúng tôi hoặc các bên cấp phép của chúng tôi.\n\nBạn được cấp quyền sử dụng có giới hạn, không độc quyền, không thể chuyển nhượng để truy cập và sử dụng Splitty cho mục đích cá nhân. Bạn không được sao chép, sửa đổi, phân phối hoặc tạo ra các sản phẩm phái sinh từ ứng dụng của chúng tôi."
+      },
+      "privacyPolicy": {
+        "title": "8. Chính sách Bảo mật",
+        "content": "Việc thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn được quy định trong Chính sách Bảo mật riêng biệt của chúng tôi. Bằng việc sử dụng Splitty, bạn đồng ý với việc thu thập và sử dụng thông tin theo Chính sách Bảo mật. Chúng tôi cam kết bảo vệ quyền riêng tư của bạn và chỉ sử dụng thông tin cho các mục đích đã nêu rõ."
+      },
+      "limitationOfLiability": {
+        "title": "9. Giới hạn Trách nhiệm",
+        "content": "Trong phạm vi tối đa mà pháp luật cho phép, Splitty và các bên liên quan sẽ không chịu trách nhiệm về:\n• Bất kỳ thiệt hại trực tiếp, gián tiếp, ngẫu nhiên, hoặc hậu quả nào\n• Mất mát dữ liệu, lợi nhuận, hoặc cơ hội kinh doanh\n• Gián đoạn dịch vụ hoặc lỗi kỹ thuật\n• Hành vi của người dùng khác hoặc bên thứ ba\n• Tranh chấp tài chính giữa người dùng\n\nTổng trách nhiệm của chúng tôi sẽ không vượt quá 100.000 VND."
+      },
+      "termination": {
+        "title": "10. Chấm dứt",
+        "content": "Bạn có thể chấm dứt tài khoản bất kỳ lúc nào bằng cách xóa ứng dụng và liên hệ với chúng tôi để xóa dữ liệu.\n\nChúng tôi có quyền tạm ngừng hoặc chấm dứt tài khoản của bạn nếu:\n• Vi phạm các Điều khoản Sử dụng này\n• Sử dụng dịch vụ cho mục đích bất hợp pháp\n• Gây tổn hại đến dịch vụ hoặc người dùng khác\n• Không hoạt động trong thời gian dài\n\nSau khi chấm dứt, quyền truy cập của bạn sẽ bị thu hồi và dữ liệu có thể bị xóa theo Chính sách Bảo mật."
+      },
+      "changesTo": {
+        "title": "11. Thay đổi Điều khoản",
+        "content": "Chúng tôi có quyền cập nhật các Điều khoản Sử dụng này bất kỳ lúc nào. Khi có thay đổi quan trọng, chúng tôi sẽ thông báo cho bạn qua:\n• Thông báo trong ứng dụng\n• Email đến địa chỉ đã đăng ký\n• Cập nhật trên trang web chính thức\n\nViệc bạn tiếp tục sử dụng Splitty sau khi thay đổi có nghĩa là bạn chấp nhận các điều khoản mới. Nếu không đồng ý, vui lòng ngừng sử dụng dịch vụ."
+      },
+      "governingLaw": {
+        "title": "12. Luật áp dụng",
+        "content": "Các Điều khoản Sử dụng này được điều chỉnh bởi pháp luật Việt Nam. Mọi tranh chấp phát sinh sẽ được giải quyết tại các tòa án có thẩm quyền tại Thành phố Hồ Chí Minh, Việt Nam.\n\nTrước khi khởi kiện, các bên đồng ý cố gắng giải quyết tranh chấp thông qua thương lượng thiện chí. Nếu không thể giải quyết trong vòng 30 ngày, tranh chấp sẽ được đưa ra tòa án."
+      },
+      "contact": {
+        "title": "13. Liên hệ",
+        "content": "Nếu bạn có bất kỳ câu hỏi nào về các Điều khoản Sử dụng này, vui lòng liên hệ với chúng tôi qua:"
+      },
+      "contactInfo": {
+        "email": "Email",
+        "address": "Địa chỉ",
+        "phone": "Điện thoại"
+      }
+    }
+  }
+}

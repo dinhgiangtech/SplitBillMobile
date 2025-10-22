@@ -114,8 +114,9 @@ dependencies {
     // Thêm dependencies cho Firebase
     implementation platform('com.google.firebase:firebase-bom:32.7.0')
     implementation 'com.google.firebase:firebase-analytics'
-    // implementation 'com.google.android.gms:play-services-auth:20.7.0'
-    
+    implementation 'com.google.android.gms:play-services-auth:20.7.0'
+    implementation project(':react-native-splash-screen')
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {

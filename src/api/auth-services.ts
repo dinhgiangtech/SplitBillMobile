@@ -1,3 +1,8 @@
+// External imports
+import {Platform} from 'react-native';
+import DeviceInfo from 'react-native-device-info';
+
+// Internal imports
 import {BaseService, ApiResponse} from './base-service';
 import {API_CONFIG} from './constants';
 
@@ -20,6 +25,10 @@ export interface RegisterResponse {
   avatar?: string;
   token: string;
   userId: string;
+}
+
+export interface LogoutResponse {
+  success: boolean;
 }
 
 export class AuthServices extends BaseService {
@@ -46,42 +55,36 @@ export class AuthServices extends BaseService {
     phoneNumber?: string;
     avatar?: any;
   }) => {
-    // if (userData.avatar) {
-    // Nếu có avatar, sử dụng postForm để gửi multipart/form-data
         return this.postForm<RegisterResponse>(API_CONFIG.REGISTER, userData);
-    // } else {
-    //   // Nếu không có avatar, sử dụng post JSON bình thường
-    //   return this.post<RegisterResponse>(API_CONFIG.REGISTER, userData);
-    // }
     };
 
     // Đăng xuất
-    // logout = async () => {
-    //     return this.post('/auth/logout');
-    // };
-
-    // // Lấy thông tin user
-    // getUserProfile = async () => {
-    //     return this.get('/auth/profile');
-    // };
-
-    // Đăng nhập bằng token từ mạng xã hội
-    // loginWithSocial = async (
-    //     type: 'facebook' | 'google',
-    //     token: string,
-    //     deviceId?: string,
-    // ) => {
-    //     return this.post<LoginResponse>('/auth/social-login', {
-    //         provider: type,
-    //         token,
-    //         deviceId
-    //     });
-    // };
+    logout = async (deviceId?: string) => {
+        try {
+            // Đảm bảo có deviceId - nếu không có, truyền chuỗi rỗng thay vì undefined
+            const actualDeviceId = deviceId || '';
+            
+            // Token sẽ được thêm tự động trong Authorization header từ base-service
+            return this.post<LogoutResponse>(API_CONFIG.LOGOUT, {
+                deviceId: actualDeviceId,
+                platform: Platform.OS
+            }, false);
+        } catch (error) {
+            // Xử lý lỗi khi gọi API logout
+            console.error('Logout error:', error);
+            // Vẫn trả về một đối tượng để logic xử lý không bị lỗi
+            return {
+                errorCode: 500,
+                message: 'Error during logout',
+                data: { success: false }
+            };
+        }
+    };
 
     facebookLogin = async (
         accessToken: string,
         deviceId?: string,
-        fcmToken?: string
+        fcmToken?: string,
     ) => {
         return this.post<LoginResponse>(API_CONFIG.FACEBOOK_LOGIN, {
             accessToken,
@@ -91,14 +94,46 @@ export class AuthServices extends BaseService {
     };
 
     googleLogin = async (
-        accessToken: string,
+        idToken: string,
         deviceId?: string,
-        fcmToken?: string
+        fcmToken?: string,
     ) => {
         return this.post<LoginResponse>(API_CONFIG.GOOGLE_LOGIN, {
-            accessToken,
+            idToken,
             deviceId,
             fcmToken
         });
+    };
+
+    appleLogin = async (
+        idToken: string,
+        fullName?: string,
+        deviceId?: string,
+        fcmToken?: string,
+        platform?: string,
+        appVersion?: string,
+    ) => {
+        return this.post<LoginResponse>(API_CONFIG.APPLE_LOGIN, {
+            idToken,
+            fullName,
+            deviceId,
+            fcmToken,
+            platform,
+            appVersion
+        });
+    };
+
+    getUserInfo = async () => {
+        return this.get<any>(API_CONFIG.GET_PROFILE);
+    };
+
+    updateProfile = async (profileData: {
+        fullName?: string;
+        phoneNumber?: string;
+        avatar?: string;
+        dob?: string;
+        gender?: number;
+    }) => {
+        return this.post<any>(API_CONFIG.UPDATE_PROFILE, profileData);
     };
 }

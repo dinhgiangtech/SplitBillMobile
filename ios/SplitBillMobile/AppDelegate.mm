@@ -6,6 +6,7 @@
 #import <FBSDKCoreKit/FBSDKCoreKit-Swift.h>
 #import <Firebase.h>
 #import <GoogleSignIn/GoogleSignIn.h>
+#import "RNSplashScreen.h"
 
 @implementation AppDelegate
 
@@ -21,6 +22,9 @@
 
   // Cấu hình Facebook SDK
   [[FBSDKApplicationDelegate sharedInstance] application:application didFinishLaunchingWithOptions:launchOptions];
+  
+  // Hiển thị splash screen
+  // [RNSplashScreen show];
   
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }

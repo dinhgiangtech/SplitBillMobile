@@ -97,7 +97,7 @@ export class BaseService {
         if (typeof message === 'string' && message.startsWith('errors.')) {
             errorMsg = i18n.t(message);
         }
-        console.log("errorCode", errorMsg)
+        
         // Xử lý theo mã lỗi
         if (errorCode === 0) {
             // Thành công, không làm gì
@@ -105,7 +105,8 @@ export class BaseService {
         }
         switch (errorCode) {
             case ResponseCodes.TokenInvalid:
-                ToastUtils.showErrorToast(i18n.t('errors.unauthorized') || errorMsg);
+                // Không hiển thị toast ở đây, để RootStack xử lý thông báo
+                // Chỉ emit event LOGOUT để các thành phần khác trong app có thể lắng nghe và xử lý
                 EventEmitter.emit(Events.LOGOUT);
                 break;
             case ResponseCodes.Permission:
@@ -217,6 +218,11 @@ export class BaseService {
             'Content-Type': 'multipart/form-data'
         });
         const response = await apiInstance.post<ApiResponse<T>>(endpoint, formData);
+        return response.data as ApiResponse<T>;
+    };
+
+    put = async <T>(endpoint: string, data?: any, tokenNotRequired?: boolean) => {
+        const response = await this.api(undefined, tokenNotRequired).put<ApiResponse<T>>(endpoint, data);
         return response.data as ApiResponse<T>;
     };
 }

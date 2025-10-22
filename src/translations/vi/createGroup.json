@@ -1,0 +1,24 @@
+{
+    "title": "Tạo nhóm mới",
+    "addImage": "Thêm ảnh nhóm",
+    "groupName": {
+        "label": "Tên nhóm",
+        "placeholder": "Nhập tên nhóm",
+        "error": "Tên nhóm không được để trống"
+    },
+    "description": {
+        "label": "Mô tả",
+        "placeholder": "Nhập mô tả nhóm",
+        "error": "Mô tả không được để trống"
+    },
+    "category": {
+        "label": "Danh mục",
+        "placeholder": "Nhập danh mục",
+        "error": "Danh mục không được để trống"
+    },
+    "currency": {
+        "label": "Loại tiền tệ",
+        "placeholder": "VND"
+    },
+    "createButton": "Tạo nhóm"
+} 

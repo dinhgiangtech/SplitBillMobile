@@ -69,6 +69,9 @@ export enum Events {
     TOAST = 'TOAST',
     LOGOUT = 'LOGOUT',
     SWITCH_KEYBOARD = 'SWITCH_KEYBOARD',
+    NETWORK_ERROR = 'NETWORK_ERROR',
+    TOKEN_EXPIRED = 'TOKEN_EXPIRED',
+    SESSION_EXPIRED = 'SESSION_EXPIRED'
 }
 
 export enum ToastTypes {

@@ -1,17 +1,16 @@
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
-import { View, ActivityIndicator } from 'react-native';
+import SplashScreen from 'react-native-splash-screen';
 
 import { NetworkProvider } from '@/providers/network-provider';
+import { NotifyProvider } from '@/providers/notify-provider';
 import { COLORS } from '@/theme';
+import { LanguageProvider } from '../i18n/LanguageProvider';
 import { AppStoreProvider } from '../providers/app-provider';
 import { PopupsProvider } from '../providers/popups-provider';
 import { navigationRef } from './Navigator';
 import RootStack from './RootStack';
-import { LanguageProvider } from '../i18n/LanguageProvider';
-import { Logo } from '@/assets/icons/logo.svg';
-import SessionManager from '@/managers/SessionManager';
-import { useAppStore } from '@/hooks';
+
 const MyTheme = {
     ...DefaultTheme,
     colors: {
@@ -19,23 +18,30 @@ const MyTheme = {
         background: COLORS.WHITE
     }
 };
-const SplashScreen = () => {
-    return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
-            <Logo width={180} height={60} />
-        </View>
-    );
-};
 
 const App = () => {
+    const [isAppReady, setIsAppReady] = useState(false);
+
+    useEffect(() => {
+        // Hide splash screen after app is ready
+        const timer = setTimeout(() => {
+            SplashScreen.hide();
+            setIsAppReady(true);
+        }, 2000); // Show splash for 2 seconds
+
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <AppStoreProvider>
             <NetworkProvider>
                 <LanguageProvider>
                     <PopupsProvider>
-                        <NavigationContainer ref={navigationRef} theme={MyTheme}>
-                            <RootStack/>
-                        </NavigationContainer>
+                        <NotifyProvider>
+                            <NavigationContainer ref={navigationRef} theme={MyTheme}>
+                                <RootStack/>
+                            </NavigationContainer>
+                        </NotifyProvider>
                     </PopupsProvider>
                 </LanguageProvider>
             </NetworkProvider>

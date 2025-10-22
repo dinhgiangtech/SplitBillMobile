@@ -45,7 +45,7 @@ const navigateToDeepScreen = debounce((stacks: string[], screen: string, params?
 
     for (let index = stacks.length - 1; index > 0; index--) {
         const stack = stacks[index];
-        obj = { screen: stack, params: obj };
+        obj = { ...obj, screen: stack };
     }
 
     if (navigationRef.current?.isReady()) {
